@@ -1,0 +1,223 @@
+﻿@{
+    ViewData["Title"] = "Entrar";
+    Layout = null; // Mantém o design de tela dividida sem a navbar global
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | ConectaVagas</title>
+
+    <!-- 1. CSS do Tema (OBRIGATÓRIO - define as cores) -->
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+
+    <!-- 2. CSS Global (CONTÉM o menu flutuante e resets) -->
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+
+    <!-- 3. CSS Específico do Login/Cadastro (unificado) -->
+    <link rel="stylesheet" href="~/css/style-login.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Logo reutilizável: dois rostos que se encontram (match) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <clipPath id="ac-lens"><circle cx="22" cy="32" r="18" /></clipPath>
+            <symbol id="ac-mark" viewBox="0 0 64 64">
+                <circle cx="42" cy="32" r="18" fill="var(--ac-lens)" clip-path="url(#ac-lens)" />
+                <circle cx="22" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="5" />
+                <circle cx="42" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="5" />
+                <circle cx="29" cy="28" r="1.9" fill="var(--ac-face)" />
+                <circle cx="35" cy="28" r="1.9" fill="var(--ac-face)" />
+                <path d="M28.5 36 Q32 40 35.5 36" fill="none" stroke="var(--ac-face)" stroke-width="2" stroke-linecap="round" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="ac" data-role="candidate" id="ac">
+
+        <!-- PALCO: muda de cor e de mensagem conforme o tipo de acesso -->
+        <section class="ac-stage" aria-labelledby="ac-headline">
+            <svg class="ac-bigmark" aria-hidden="true"><use href="#ac-mark" /></svg>
+
+            <header class="ac-top">
+                <a asp-controller="Home" asp-action="Index" class="ac-logo" aria-label="Match as caras, ConectaVagas. Ir para o início">
+                    <svg class="ac-logo-mark" aria-hidden="true"><use href="#ac-mark" /></svg>
+                    <span class="ac-logo-text">
+                        <span class="ac-wordmark">Match as caras</span>
+                        <span class="ac-sub">ConectaVagas</span>
+                    </span>
+                </a>
+                <div class="ac-tools">
+                    <a asp-controller="Home" asp-action="Index" class="ac-home">Início</a>
+                    <div class="theme-toggle" id="themeToggle" aria-label="Alternar tema"></div>
+                </div>
+            </header>
+
+            <div class="ac-message" aria-live="polite">
+                <h1 id="ac-headline">
+                    <span data-for="candidate">Seu primeiro emprego começa aqui.</span>
+                    <span data-for="company">Ache quem você quer contratar.</span>
+                </h1>
+                <p>
+                    <span data-for="candidate">Entre para ver vagas que combinam com o que você sabe fazer.</span>
+                    <span data-for="company">Entre para publicar vagas e conversar com os candidatos.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- PAINEL: escolha, formulário e atalhos -->
+        <main class="ac-panel">
+            <div class="ac-switch" role="tablist" aria-label="Tipo de acesso">
+                <button type="button" role="tab" id="tab-candidate" data-role="candidate" aria-selected="true" aria-controls="ac-form">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                    Sou candidato
+                </button>
+                <button type="button" role="tab" id="tab-company" data-role="company" aria-selected="false" aria-controls="ac-form" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z" /></svg>
+                    Sou empresa
+                </button>
+            </div>
+
+            <button type="button" class="ac-govbr" id="ac-govbr-open" data-for="candidate">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
+                Entrar com Gov.br
+            </button>
+
+            <form id="ac-form" role="tabpanel" aria-labelledby="tab-candidate" asp-controller="Usuario" asp-action="Login" method="post" novalidate>
+                <div class="ac-field">
+                    <label for="ac-email" id="ac-email-label">E-mail</label>
+                    <input id="ac-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="seu.email@exemplo.com" aria-describedby="ac-email-error">
+                    <p class="ac-error" id="ac-email-error" hidden></p>
+                </div>
+
+                <div class="ac-field">
+                    <label for="ac-senha">Senha</label>
+                    <div class="ac-pass">
+                        <input id="ac-senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" aria-describedby="ac-senha-error">
+                        <button type="button" id="ac-toggle-pass" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
+                    </div>
+                    <p class="ac-error" id="ac-senha-error" hidden></p>
+                </div>
+
+                <label class="ac-remember">
+                    <input type="checkbox" id="ac-remember">
+                    <span>Lembrar meu e-mail neste aparelho</span>
+                </label>
+
+                <button type="submit" class="ac-submit" id="ac-submit">
+                    <span data-for="candidate">Entrar como candidato</span>
+                    <span data-for="company">Entrar como empresa</span>
+                </button>
+
+                <p class="ac-status" id="ac-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <button type="button" class="ac-demo" id="ac-demo">
+                Só quero conhecer o sistema: entrar em modo demonstração
+            </button>
+
+            <nav class="ac-shortcuts" aria-label="Atalhos">
+                <h2>
+                    <span data-for="candidate">Atalhos do candidato</span>
+                    <span data-for="company">Atalhos da empresa</span>
+                </h2>
+                <ul data-for="candidate">
+                    <li><a asp-controller="Usuario" asp-action="Cadastro" asp-route-tipo="candidato"><span>Criar meu perfil</span><i aria-hidden="true">→</i></a></li>
+                    <li><a asp-controller="Candidato" asp-action="Avaliacao"><span>Fazer a avaliação</span><i aria-hidden="true">→</i></a></li>
+                    <li><a asp-controller="Candidato" asp-action="Vagas"><span>Buscar vagas</span><i aria-hidden="true">→</i></a></li>
+                    <li><a asp-controller="Candidato" asp-action="Ajuda"><span>Central de ajuda</span><i aria-hidden="true">→</i></a></li>
+                </ul>
+                <ul data-for="company">
+                    <li><a asp-controller="Gerente" asp-action="CadastroEmpresa"><span>Cadastrar minha empresa</span><i aria-hidden="true">→</i></a></li>
+                    <li><a asp-controller="Gerente" asp-action="CriarVaga"><span>Publicar uma vaga</span><i aria-hidden="true">→</i></a></li>
+                    <li><a asp-controller="Gerente" asp-action="Candidatos"><span>Ver candidatos</span><i aria-hidden="true">→</i></a></li>
+                    <li><a asp-controller="Gerente" asp-action="Ajuda"><span>Central de ajuda</span><i aria-hidden="true">→</i></a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+
+    <!-- GOV.BR (simulado, só para candidatos) -->
+    <dialog class="ac-dialog" id="ac-govbr" aria-labelledby="gb-title">
+        <button type="button" class="ac-dialog-close" data-gb-close aria-label="Fechar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+        </button>
+        <div class="gb-head">
+            <p class="gb-brand">Gov.br</p>
+            <h2 id="gb-title">Entrar com Gov.br</h2>
+            <p>Simulação: nenhum dado é enviado ou guardado.</p>
+        </div>
+
+        <form class="gb-step is-active" id="gb-cpf" novalidate>
+            <label for="gb-cpf-input">CPF</label>
+            <input id="gb-cpf-input" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
+            <p class="ac-error" id="gb-cpf-error" hidden></p>
+            <button type="submit" class="gb-btn">Continuar</button>
+        </form>
+
+        <form class="gb-step" id="gb-senha" novalidate>
+            <label for="gb-senha-input">Senha Gov.br</label>
+            <input id="gb-senha-input" type="password" autocomplete="off" placeholder="Sua senha Gov.br">
+            <p class="ac-error" id="gb-senha-error" hidden></p>
+            <button type="submit" class="gb-btn">Entrar</button>
+            <button type="button" class="gb-btn gb-btn--ghost" id="gb-back">Voltar</button>
+        </form>
+
+        <div class="gb-step gb-state" id="gb-loading" role="status">
+            <div class="gb-spinner" aria-hidden="true"></div>
+            <p>Autenticando com Gov.br...</p>
+        </div>
+
+        <div class="gb-step gb-state" id="gb-ok" role="status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>
+            <p>Autenticação realizada com sucesso!</p>
+        </div>
+    </dialog>
+
+    <!-- ================= MENU FLUTUANTE ================= -->
+    <button class="footer-menu-toggle" id="footerMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+    <div class="footer-menu-overlay" id="menuOverlay"></div>
+    <nav class="footer-vertical-menu" id="footerMenu" aria-label="Menu principal">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="menu-close" id="menuCloseBtn" aria-label="Fechar menu">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+            </button>
+        </div>
+        <div class="menu-section">
+            <h4>Navegação</h4>
+            <ul>
+                <li><a  asp-controller="Candidato" asp-action="Chat">Conversas com empresas</a></li>
+                <li><a asp-controller="Candidato" asp-action="Index">Página Principal</a></li>
+                <li><a asp-controller="Candidato" asp-action="Historico">Histórico</a></li>
+                <li><a asp-controller="Candidato" asp-action="Perfil">Minha Conta</a></li>
+            </ul>
+        </div>
+        <div class="menu-section">
+            <h4>Procura vagas?</h4>
+            <ul>
+                <li><a asp-controller="Candidato" asp-action="Vagas">Buscar vagas</a></li>
+            </ul>
+        </div>
+        <div class="menu-section">
+            <h4>Dúvidas?</h4>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Sobre">Sobre o projeto</a></li>
+            </ul>
+        </div>
+        <div class="menu-footer">
+            <p>Conectando talentos às melhores oportunidades.</p>
+            <p class="copyright">© 2026 ConectaVagas</p>
+        </div>
+    </nav>
+
+    <!-- Scripts carregados diretamente (pois Layout = null) -->
+    <script src="~/js/global.js" asp-append-version="true"></script>
+    <script src="~/js/script-login.js" asp-append-version="true"></script>
+</body>
+</html>

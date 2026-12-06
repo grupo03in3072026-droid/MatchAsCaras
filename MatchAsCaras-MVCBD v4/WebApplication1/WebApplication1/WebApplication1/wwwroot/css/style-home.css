@@ -1,0 +1,677 @@
+﻿/* ===================================================================
+   STYLE-CANDIDATO-DASHBOARD.CSS - Dashboard do Candidato (Views/Candidato/Index.cshtml)
+   Neo-brutalism: bordas de 2px, sombras duras sem blur, botões que "afundam".
+   Só usa variáveis do theme.css, então funciona nos temas dark e light.
+   =================================================================== */
+@import url("theme.css");
+
+:root {
+    --cd-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --cd-text: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+    --cd-ink: #1a1203; /* texto sobre âmbar/verde/azul (mesmo valor do painel do gerente) */
+    --cd-info: var(--color-info, #2196f3); /* fallback caso o theme.css ainda não tenha --color-info */
+    --cd-shadow: 5px 5px 0 var(--color-primary);
+    --cd-pad: 20px; /* margem lateral única: hero, stats e grid ficam alinhados */
+}
+
+.cd {
+    font-family: var(--cd-text);
+    color: var(--color-text);
+}
+
+    .cd a:focus-visible,
+    .cd button:focus-visible {
+        outline: 3px solid var(--color-primary-hover);
+        outline-offset: 3px;
+    }
+
+/* Cada "tom" define a cor do ícone, da borda lateral e o texto que fica por cima dela */
+.cd-tone-success {
+    --tone: var(--color-success);
+    --tone-ink: var(--cd-ink);
+}
+
+.cd-tone-message {
+    --tone: var(--color-primary);
+    --tone-ink: var(--color-white);
+}
+
+.cd-tone-alert {
+    --tone: var(--color-warning);
+    --tone-ink: var(--cd-ink);
+}
+
+.cd-tone-info {
+    --tone: var(--cd-info);
+    --tone-ink: var(--cd-ink);
+}
+
+/* ===================== HERO ===================== */
+.cd-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-primary-dark);
+    color: var(--color-white);
+    padding: 40px var(--cd-pad) 88px;
+}
+
+.cd-bigmark {
+    position: absolute;
+    right: -12%;
+    bottom: -35%;
+    width: min(80%, 620px);
+    aspect-ratio: 1;
+    color: var(--color-white);
+    opacity: .08;
+    pointer-events: none;
+}
+
+.cd-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: 28px;
+}
+
+.cd-hero h1 {
+    font-family: var(--cd-display);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    font-size: clamp(2rem, 1rem + 4.5vw, 3.6rem);
+    margin-bottom: 10px;
+}
+
+.cd-hero-sub {
+    font-size: clamp(1rem, .9rem + .4vw, 1.2rem);
+    font-weight: 500;
+    max-width: 52ch;
+    opacity: .9;
+}
+
+    .cd-hero-sub strong {
+        color: var(--color-warning);
+        font-weight: 800;
+    }
+
+.cd-progress {
+    max-width: 560px;
+}
+
+.cd-progress-track {
+    height: 18px;
+    border: 2px solid var(--color-white);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .3);
+    overflow: hidden;
+}
+
+.cd-progress-fill {
+    height: 100%;
+    width: var(--value, 0%);
+    background: var(--color-warning);
+    border-radius: 999px;
+}
+
+.cd-hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ===================== BOTÕES ===================== */
+.cd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 2px solid var(--color-text);
+    border-radius: 12px;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s;
+}
+
+    .cd-btn svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    .cd-btn:hover {
+        transform: translate(2px, 2px);
+    }
+
+/* Dentro do hero (fundo escuro): borda e sombra claras */
+.cd-hero .cd-btn {
+    border-color: var(--color-white);
+}
+
+.cd-btn-primary {
+    background: var(--color-warning);
+    color: var(--cd-ink);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, .45);
+}
+
+    .cd-btn-primary:hover {
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, .45);
+    }
+
+.cd-btn-ghost {
+    background: transparent;
+    color: var(--color-white);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, .3);
+}
+
+    .cd-btn-ghost:hover {
+        background: rgba(255, 255, 255, .12);
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, .3);
+    }
+
+/* ===================== ESTATÍSTICAS ===================== */
+.cd-stats {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, calc(100% - 2 * var(--cd-pad)));
+    margin: -48px auto 0;
+    display: grid;
+    gap: 16px;
+}
+
+.cd-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-text);
+    border-radius: 16px;
+    box-shadow: var(--cd-shadow);
+}
+
+.cd-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--color-text);
+    border-radius: 12px;
+    background: var(--tone);
+    color: var(--tone-ink);
+}
+
+    .cd-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+.cd-stat strong {
+    display: block;
+    font-family: var(--cd-display);
+    font-weight: 800;
+    font-size: 2.1rem;
+    line-height: 1;
+    letter-spacing: -.02em;
+}
+
+.cd-stat span {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+/* ===================== GRID PRINCIPAL ===================== */
+.cd-main {
+    width: min(1200px, calc(100% - 2 * var(--cd-pad)));
+    margin: 0 auto;
+    padding: 32px 0 80px;
+    display: grid;
+    gap: 28px;
+    align-items: start;
+}
+
+.cd-col {
+    display: grid;
+    gap: 28px;
+    min-width: 0;
+}
+
+.cd-card {
+    background: var(--color-surface);
+    border: 2px solid var(--color-text);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--color-primary);
+    padding: 22px;
+}
+
+.cd-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 18px;
+}
+
+    .cd-card-head h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--cd-display);
+        font-weight: 800;
+        letter-spacing: -.02em;
+        font-size: 1.35rem;
+        line-height: 1.15;
+    }
+
+.cd-link {
+    padding: 4px 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+    .cd-link:hover {
+        color: var(--color-primary-hover);
+    }
+
+/* ===================== NOTIFICAÇÕES (destaque) ===================== */
+.cd-notifs {
+    box-shadow: 8px 8px 0 var(--color-primary);
+}
+
+.cd-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border: 2px solid var(--color-text);
+    border-radius: 999px;
+    background: var(--color-warning);
+    color: var(--cd-ink);
+    font-size: .85rem;
+    font-weight: 800;
+}
+
+.cd-notif-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+    .cd-notif-list[hidden],
+    .cd-count[hidden] {
+        display: none;
+    }
+
+.cd-notif {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 12px 14px 14px;
+    border: 2px solid var(--color-border-strong);
+    border-left: 8px solid var(--color-border-strong);
+    border-radius: 14px;
+    background: transparent;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+    /* Não lida: borda lateral colorida pelo tipo + fundo destacado */
+    .cd-notif.is-unread {
+        border-left-color: var(--tone);
+        background: var(--color-primary-glass);
+    }
+
+    .cd-notif .cd-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+    }
+
+        .cd-notif .cd-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+    .cd-notif:not(.is-unread) .cd-icon {
+        background: var(--color-surface);
+        color: var(--color-text-muted);
+        border-color: var(--color-border-strong);
+    }
+
+    /* Animação de saída (a classe é aplicada pelo JS; 300ms até remover do DOM) */
+    .cd-notif.is-leaving {
+        opacity: 0;
+        transform: translateX(32px);
+    }
+
+.cd-notif-body p {
+    font-size: .95rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.cd-notif.is-unread .cd-notif-body p {
+    font-weight: 600;
+}
+
+.cd-notif-body strong {
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+.cd-notif-time {
+    display: block;
+    margin-top: 2px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.cd-notif-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--color-text);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1.3rem;
+    line-height: 1;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--color-text);
+    transition: transform .1s, box-shadow .1s;
+}
+
+    .cd-notif-close:hover {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--color-text);
+        background: var(--color-danger);
+        color: var(--color-white);
+    }
+
+.cd-empty {
+    padding: 28px 16px;
+    border: 2px dashed var(--color-border-strong);
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+    .cd-empty[hidden] {
+        display: none;
+    }
+
+/* ===================== VAGAS COM ALTO MATCH ===================== */
+.cd-vagas {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.cd-vaga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 14px 16px;
+    border: 2px solid var(--color-text);
+    border-radius: 14px;
+    background: var(--color-background);
+    box-shadow: 3px 3px 0 var(--color-primary);;
+}
+
+.cd-vaga-info {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+    .cd-vaga-info h3 {
+        font-family: var(--cd-display);
+        font-size: 1.05rem;
+        font-weight: 800;
+        line-height: 1.25;
+    }
+
+.cd-vaga-empresa {
+    font-weight: 800;
+    font-size: .92rem;
+    color: var(--color-primary);
+}
+
+.cd-vaga-local {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: .85rem;
+    color: var(--color-text-muted);
+}
+
+    .cd-vaga-local svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+    }
+
+.cd-match {
+    padding: 5px 12px;
+    border: 2px solid var(--color-text);
+    border-radius: 999px;
+    background: var(--color-success);
+    color: var(--cd-ink);
+    font-family: var(--cd-display);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.cd-btn-sm {
+    padding: 8px 18px;
+    font-size: .88rem;
+    background: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 3px 3px 0 var(--color-primary);;
+}
+
+    .cd-btn-sm:hover {
+        box-shadow: 1px 1px 0 var(--color-text);
+    }
+
+/* ===================== PRÓXIMOS PASSOS ===================== */
+.cd-steps {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.cd-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
+    border: 2px solid var(--color-border-strong);
+    border-left: 8px solid var(--color-warning);
+    border-radius: 12px;
+}
+
+    .cd-step.is-done {
+        border-left-color: var(--color-success);
+    }
+
+.cd-check {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    border: 2px solid var(--color-text);
+    border-radius: 8px;
+    background: var(--color-background);
+}
+
+    .cd-check svg {
+        width: 16px;
+        height: 16px;
+    }
+
+.cd-step.is-done .cd-check {
+    background: var(--color-success);
+    color: var(--cd-ink);
+}
+
+.cd-step strong {
+    display: block;
+    font-family: var(--cd-display);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.cd-step.is-done strong {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: var(--color-text-muted);
+}
+
+.cd-step p {
+    margin: 2px 0 6px;
+    font-size: .88rem;
+    color: var(--color-text-muted);
+}
+
+.cd-step a {
+    font-size: .9rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+    .cd-step a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+/* ===================== AÇÕES RÁPIDAS ===================== */
+.cd-quick {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+    .cd-quick a {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        padding: 16px 6px;
+        border: 2px solid var(--color-text);
+        border-radius: 14px;
+        background: var(--color-background);
+        box-shadow: 3px 3px 0 var(--color-primary);;
+        font-size: .85rem;
+        font-weight: 800;
+        color: var(--color-text);
+        text-align: center;
+        transition: transform .1s, box-shadow .1s;
+    }
+
+        .cd-quick a:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--color-text);
+        }
+
+        .cd-quick a svg {
+            width: 26px;
+            height: 26px;
+            color: var(--color-primary);
+        }
+
+/* ===================== RESPONSIVO (mobile-first) ===================== */
+@media (min-width: 600px) {
+    .cd {
+        --cd-pad: 32px;
+    }
+
+    .cd-hero {
+        padding-top: 48px;
+        padding-bottom: 96px;
+    }
+
+    .cd-hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cd-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cd-main {
+        padding-top: 36px;
+    }
+
+    .cd-card {
+        padding: 26px;
+    }
+}
+
+@media (min-width: 768px) {
+    .cd {
+        --cd-pad: 48px;
+    }
+
+    .cd-hero {
+        padding-top: 56px;
+        padding-bottom: 104px;
+    }
+
+    .cd-vaga {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cd {
+        --cd-pad: 72px;
+    }
+
+    .cd-hero {
+        padding-top: 64px;
+        padding-bottom: 112px;
+    }
+
+    .cd-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cd-main {
+        grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+        padding-top: 44px;
+        gap: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cd-notif,
+    .cd-btn,
+    .cd-notif-close,
+    .cd-quick a {
+        transition: none;
+    }
+}

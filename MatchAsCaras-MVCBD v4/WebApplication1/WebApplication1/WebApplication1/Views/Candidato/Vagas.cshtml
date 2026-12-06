@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Buscar Vagas";
+    Layout = "_Layout";// Mantém o design customizado sem a navbar global
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/style-vagas.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+}
+
+    <div class="vb" data-area="search">
+
+        <!-- ========== HERO / BUSCA ========== -->
+        <section class="vb-hero">
+            <svg class="vb-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="170" cy="170" r="120" fill="none" stroke="currentColor" stroke-width="18" />
+                <line x1="255" y1="255" x2="360" y2="360" stroke="currentColor" stroke-width="24" stroke-linecap="round" />
+                <circle cx="170" cy="170" r="60" fill="none" stroke="currentColor" stroke-width="8" opacity="0.5" />
+            </svg>
+
+            <div class="vb-message">
+                <h1>Encontre a vaga<br>que combina<br>com você.</h1>
+                <p>Filtre por área, nível, salário e match mínimo. Quanto mais específico, melhor o resultado.</p>
+            </div>
+
+            <div class="vb-search-block">
+                <label class="vb-field">
+                    <span>Palavra-chave</span>
+                    <input type="text" id="main-search-input" placeholder="Ex: Desenvolvedor, Designer, Marketing...">
+                </label>
+                <label class="vb-field">
+                    <span>Localização</span>
+                    <input type="text" id="location-input" placeholder="Cidade, estado ou Remoto">
+                </label>
+                <button class="vb-btn-search" id="btn-main-search">
+                    Buscar vagas
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== CONTEÚDO ========== -->
+        <main class="vb-main">
+            <header class="vb-results-bar">
+                <div class="vb-results-info">
+                    <strong id="results-count">0 vagas</strong>
+                    <span id="results-subtitle">Ajuste os filtros para refinar sua busca</span>
+                </div>
+                <div class="vb-results-actions">
+                    <div class="vb-sort">
+                        <label for="sort-select">Ordenar:</label>
+                        <select id="sort-select">
+                            <option value="relevance">Relevância</option>
+                            <option value="match">Maior Match</option>
+                            <option value="salary-desc">Maior salário</option>
+                            <option value="salary-asc">Menor salário</option>
+                            <option value="recent">Mais recentes</option>
+                        </select>
+                    </div>
+                    <button class="vb-filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                            <path d="M3 6h18M6 12h12M10 18h4" stroke-linecap="round" />
+                        </svg>
+                        <span id="filters-toggle-label">Ver filtros</span>
+                        <svg class="vb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="vb-filters-panel" id="filters-panel" hidden>
+                <div class="vb-filters-grid">
+                    <div class="vb-filter-group" id="filter-area">
+                        <h4>Área</h4>
+                        <label class="vb-chip"><input type="checkbox" value="TI"><span>Tecnologia</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Design"><span>Design</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Marketing"><span>Marketing</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Administrativo"><span>Administrativo</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Vendas"><span>Vendas</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="RH"><span>Recursos Humanos</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Financeiro"><span>Financeiro</span></label>
+                    </div>
+
+                    <div class="vb-filter-group" id="filter-type">
+                        <h4>Tipo de contrato</h4>
+                        <label class="vb-chip"><input type="checkbox" value="CLT"><span>CLT</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="PJ"><span>PJ</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Estágio"><span>Estágio</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Freelance"><span>Freelance</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Temporário"><span>Temporário</span></label>
+                    </div>
+
+                    <div class="vb-filter-group" id="filter-level">
+                        <h4>Nível</h4>
+                        <label class="vb-chip"><input type="checkbox" value="Sem experiência"><span>Sem experiência</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Júnior"><span>Júnior</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Pleno"><span>Pleno</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Sênior"><span>Sênior</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="Especialista"><span>Especialista</span></label>
+                    </div>
+
+                    <div class="vb-filter-group" id="filter-salary">
+                        <h4>Faixa salarial</h4>
+                        <label class="vb-chip"><input type="checkbox" value="0-2000"><span>Até R$ 2.000</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="2000-4000"><span>R$ 2.000 - R$ 4.000</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="4000-7000"><span>R$ 4.000 - R$ 7.000</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="7000-12000"><span>R$ 7.000 - R$ 12.000</span></label>
+                        <label class="vb-chip"><input type="checkbox" value="12000+"><span>Acima de R$ 12.000</span></label>
+                    </div>
+
+                    <div class="vb-filter-group vb-match-group">
+                        <h4>Match mínimo</h4>
+                        <div class="vb-match-row">
+                            <input type="range" id="match-slider" min="0" max="100" value="0">
+                            <strong id="match-value">0%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vb-filter-actions">
+                    <button class="vb-btn-ghost" id="btn-clear-filters">Limpar filtros</button>
+                    <button class="vb-btn-ghost" id="btn-clear-all">Limpar tudo</button>
+                </div>
+            </div>
+
+            <div class="vb-results" id="results-grid"></div>
+
+            <div class="vb-empty" id="empty-state">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="45" cy="45" r="30" fill="none" stroke="currentColor" stroke-width="4" />
+                    <line x1="67" y1="67" x2="88" y2="88" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                    <path d="M35 45 L42 52 L55 39" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4" />
+                </svg>
+                <h3>Nenhuma vaga encontrada</h3>
+                <p>Tente ajustar seus filtros ou buscar por outros termos.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========== MODAL DE DETALHES ========== -->
+    <div class="vb-modal-overlay" id="modal-overlay">
+        <div class="vb-modal" id="modal-content">
+            <button class="vb-modal-close" id="modal-close" aria-label="Fechar">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+            </button>
+        </div>
+    </div>
+@section Scripts {
+    <script src="~/js/script-vagas.js" asp-append-version="true"></script>
+}

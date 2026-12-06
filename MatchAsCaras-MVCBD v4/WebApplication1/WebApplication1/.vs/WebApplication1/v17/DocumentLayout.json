@@ -1,0 +1,685 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\alunoct\\AppData\\Local\\Temp\\.vsdbgsrc\\8dba25c295f2052ae7dbffb56e8dd25f542c646f4219e426c2fa98fec6617869\\LowLevelLifoSemaphore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\usuario\\cadastroempresa.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\usuario\\cadastroempresa.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\usuario\\cadastro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\usuario\\cadastro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\models\\todosmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\todosmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\viewmodels\\loginviewmodelcs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\viewmodels\\loginviewmodelcs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\css\\style-landing.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\css\\style-landing.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\controllers\\gerentecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\gerentecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\viewmodels\\gerentedashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\viewmodels\\gerentedashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\viewmodels\\criarvagaviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\viewmodels\\criarvagaviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\gerente\\perfilempresa.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\gerente\\perfilempresa.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\gerente\\criarvaga.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\gerente\\criarvaga.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\controllers\\candidatocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\candidatocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\candidato\\ajuda.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\candidato\\ajuda.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\controllers\\vagascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\vagascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\vagas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\vagas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\teste\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\teste\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\css\\style-home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\css\\style-home.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\webapplication1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\webapplication1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\css\\theme.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\css\\theme.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\candidato\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\candidato\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\wwwroot\\css\\style-candidatos.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\wwwroot\\css\\style-candidatos.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\candidato\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\candidato\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|c:\\users\\alunoct\\downloads\\matchascaras-mvcbd v3\\webapplication1\\webapplication1\\webapplication1\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D15298CB-999E-4713-9308-7849A17D48EC}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:627548545:0:{bf84ea66-d821-4dba-b1b1-2777d8574775}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{f37f5141-198e-4181-9582-7b026ee8f915}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1714359976:0:{bf84ea66-d821-4dba-b1b1-2777d8574775}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0174dea2-fdbe-4ef1-8f99-c0beae78880f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LowLevelLifoSemaphore.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\AppData\\Local\\Temp\\.vsdbgsrc\\8dba25c295f2052ae7dbffb56e8dd25f542c646f4219e426c2fa98fec6617869\\LowLevelLifoSemaphore.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8dba25c295f2052ae7dbffb56e8dd25f542c646f4219e426c2fa98fec6617869\\LowLevelLifoSemaphore.cs",
+              "ToolTip": "C:\\Users\\alunoct\\AppData\\Local\\Temp\\.vsdbgsrc\\8dba25c295f2052ae7dbffb56e8dd25f542c646f4219e426c2fa98fec6617869\\LowLevelLifoSemaphore.cs [Somente Leitura]",
+              "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\8dba25c295f2052ae7dbffb56e8dd25f542c646f4219e426c2fa98fec6617869\\LowLevelLifoSemaphore.cs [Somente Leitura]",
+              "ViewState": "AgIAAGAAAAAAAAAAAIA3wG4AAAADAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T21:16:06.613Z",
+              "EditorCaption": " [Somente Leitura]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UsuarioController.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\UsuarioController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\UsuarioController.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\UsuarioController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\UsuarioController.cs",
+              "ViewState": "AgIAAGYAAAAAAAAAAIA2wG8AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:57:33.75Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAASwC4AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:13:38.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CadastroEmpresa.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Usuario\\CadastroEmpresa.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Usuario\\CadastroEmpresa.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Usuario\\CadastroEmpresa.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Usuario\\CadastroEmpresa.cshtml",
+              "ViewState": "AgIAAK4AAAAAAAAAAAA7wLsAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T16:41:50.274Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAC8BAAAAAAAAAAAAAEEBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-23T15:55:17.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "bootstrap-grid.css.map",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAwAAAAABtAQAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-02T20:23:18.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\appsettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.json",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\appsettings.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-27T18:30:11.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T20:18:55.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Cadastro.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Usuario\\Cadastro.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Usuario\\Cadastro.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Usuario\\Cadastro.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Usuario\\Cadastro.cshtml",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAswKMAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T20:09:49.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T20:19:03.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TodosModels.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Models\\TodosModels.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TodosModels.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Models\\TodosModels.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TodosModels.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAIwIIAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T18:26:32.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "bootstrap-grid.css",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "ViewState": "AgIAAH0TAAAAAAAAAAA3wIQTAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-02T20:23:10.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PerfilEmpresa.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Gerente\\PerfilEmpresa.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Gerente\\PerfilEmpresa.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Gerente\\PerfilEmpresa.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Gerente\\PerfilEmpresa.cshtml",
+              "ViewState": "AgIAAC4AAAAAAAAAAAA7wC8AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T18:16:07.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "GerenteDashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\ViewModels\\GerenteDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ViewModels\\GerenteDashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\ViewModels\\GerenteDashboardViewModel.cs",
+              "RelativeToolTip": "WebApplication1\\ViewModels\\GerenteDashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:25:01.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "style-landing.css",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style-landing.css",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\css\\style-landing.css",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style-landing.css",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\css\\style-landing.css",
+              "ViewState": "AgIAAGYBAAAAAAAAAAAowHgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-02T18:41:18.655Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Properties\\launchSettings.json",
+              "RelativeToolTip": "WebApplication1\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-28T15:27:52.871Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "WebApplication1\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAA8wBoAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T17:27:32.511Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoginViewModelcs.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\ViewModels\\LoginViewModelcs.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ViewModels\\LoginViewModelcs.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\ViewModels\\LoginViewModelcs.cs",
+              "RelativeToolTip": "WebApplication1\\ViewModels\\LoginViewModelcs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T19:57:54.142Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "GerenteController.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\GerenteController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\GerenteController.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\GerenteController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\GerenteController.cs",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAAAMQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-23T15:55:01.178Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CriarVaga.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Gerente\\CriarVaga.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Gerente\\CriarVaga.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Gerente\\CriarVaga.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Gerente\\CriarVaga.cshtml",
+              "ViewState": "AgIAAH8BAAAAAAAAAAAswJUBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-23T15:56:40.117Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAB0AAAAAAAAAAAA4wHYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-27T18:39:57.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CriarVagaViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\ViewModels\\CriarVagaViewModel.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ViewModels\\CriarVagaViewModel.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\ViewModels\\CriarVagaViewModel.cs",
+              "RelativeToolTip": "WebApplication1\\ViewModels\\CriarVagaViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T16:54:27.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\appsettings.Development.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-23T12:21:33.136Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CandidatoController.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\CandidatoController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\CandidatoController.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\CandidatoController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\CandidatoController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAxwDwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-23T15:50:14.581Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Ajuda.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Candidato\\Ajuda.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Candidato\\Ajuda.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Candidato\\Ajuda.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Candidato\\Ajuda.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAABzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T18:30:13.374Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:57:33.996Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "VagasController.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\VagasController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\VagasController.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Controllers\\VagasController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\VagasController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:44:56.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Teste\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Teste\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Teste\\Index.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Teste\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-28T15:19:33.323Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Vagas\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Vagas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Vagas\\Index.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Vagas\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-28T15:47:08.712Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-27T18:29:25.862Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "WebApplication1.csproj",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\WebApplication1.csproj",
+              "RelativeDocumentMoniker": "WebApplication1\\WebApplication1.csproj",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\WebApplication1.csproj",
+              "RelativeToolTip": "WebApplication1\\WebApplication1.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-27T16:35:14.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "style.css",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style.css",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\css\\style.css",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style.css",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\css\\style.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-10-23T16:28:34.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "theme.css",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\theme.css",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\css\\theme.css",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\theme.css",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\css\\theme.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-10-23T16:26:20.441Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "style-candidatos.css",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style-candidatos.css",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\css\\style-candidatos.css",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style-candidatos.css",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\css\\style-candidatos.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-10-23T16:05:23.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "style-home.css",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style-home.css",
+              "RelativeDocumentMoniker": "WebApplication1\\wwwroot\\css\\style-home.css",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\wwwroot\\css\\style-home.css",
+              "RelativeToolTip": "WebApplication1\\wwwroot\\css\\style-home.css",
+              "ViewState": "AgIAAJ4BAAAAAAAAAAAEwLYBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-10-23T16:02:20.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Chat.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Candidato\\Chat.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Candidato\\Chat.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Candidato\\Chat.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Candidato\\Chat.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-23T15:57:22.259Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Candidato\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Candidato\\Index.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Candidato\\Index.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Candidato\\Index.cshtml",
+              "ViewState": "AgIAAPEAAAAAAAAAAIBZwA0BAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-23T15:54:25.71Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Usuario\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Usuario\\Login.cshtml",
+              "ToolTip": "C:\\Users\\alunoct\\Downloads\\MatchAsCaras-MVCBD v3\\WebApplication1\\WebApplication1\\WebApplication1\\Views\\Usuario\\Login.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Usuario\\Login.cshtml",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAAwGwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-23T15:44:00.636Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 58,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{51c76317-9037-4cf2-a20a-6206fd30b4a1}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

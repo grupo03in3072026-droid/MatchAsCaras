@@ -1,0 +1,298 @@
+﻿@{
+    ViewData["Title"] = "Minha Conta";
+    Layout = "_Layout"; // Mantém o design customizado sem a navbar global
+}
+
+@section Styles{
+    <link rel="stylesheet" href="~/css/style-perfil-candidato.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+}
+    <div class="pf" data-area="profile">
+
+        <!-- ========== HERO ========== -->
+        <section class="pf-hero">
+            <svg class="pf-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="200" cy="140" r="80" fill="none" stroke="currentColor" stroke-width="16" />
+                <path d="M60 360 Q60 240 200 240 Q340 240 340 360" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+            </svg>
+
+         
+            <div class="pf-hero-content">
+                <div class="pf-avatar">
+                    <span class="pf-avatar-initial" data-profile="nome">?</span>
+                </div>
+                <div class="pf-hero-text">
+                    <h1>Olá, <span data-profile="nome">candidato</span>.</h1>
+                    <p>Seu espaço profissional. Organize seus dados, acompanhe seu perfil e mantenha suas informações prontas para novas oportunidades.</p>
+                </div>
+            </div>
+
+            <div class="pf-stats">
+                <div class="pf-stat">
+                    <strong data-profile="formacao">Não preenchida</strong>
+                    <span>Formação</span>
+                </div>
+                <div class="pf-stat">
+                    <strong data-profile="habilidades">Não preenchidas</strong>
+                    <span>Habilidades</span>
+                </div>
+                <div class="pf-stat">
+                    <strong data-profile="comportamental">Em aberto</strong>
+                    <span>Perfil comportamental</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTEÚDO ========== -->
+        <main class="pf-main">
+
+            <!-- ===== SEÇÃO: PERFIL PROFISSIONAL ===== -->
+            <section class="pf-section">
+                <header class="pf-section-head">
+                    <div>
+                        <h2>Seu perfil profissional</h2>
+                        <p>Complete a avaliação comportamental para receber recomendações mais alinhadas.</p>
+                    </div>
+                    <a asp-controller="Candidato" asp-action="Avaliacao" class="pf-btn-primary">
+                        Completar meu perfil
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </header>
+
+                <div class="pf-cards-grid">
+                    <div class="pf-info-card">
+                        <div class="pf-info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                            </svg>
+                        </div>
+                        <div class="pf-info-content">
+                            <span>Formação</span>
+                            <strong data-profile="formacao">Não preenchida</strong>
+                        </div>
+                    </div>
+
+                    <div class="pf-info-card">
+                        <div class="pf-info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                            </svg>
+                        </div>
+                        <div class="pf-info-content">
+                            <span>Habilidades</span>
+                            <strong data-profile="habilidades">Não preenchidas</strong>
+                        </div>
+                    </div>
+
+                    <div class="pf-info-card">
+                        <div class="pf-info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <div class="pf-info-content">
+                            <span>Perfil comportamental</span>
+                            <strong data-profile="comportamental">Em aberto</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SEÇÃO: DADOS DA CONTA ===== -->
+            <section class="pf-section">
+                <header class="pf-section-head">
+                    <div>
+                        <h2>Dados da conta</h2>
+                        <p>Informações pessoais que você cadastrou. Você pode editar depois.</p>
+                    </div>
+                    <a asp-controller="Usuario" asp-action="Cadastro" class="pf-btn-ghost">
+                        Atualizar informações
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                    </a>
+                </header>
+
+                <div class="pf-data-grid">
+                    <div class="pf-data-item">
+                        <span>Nome completo</span>
+                        <strong data-profile="nome">Ainda não informado</strong>
+                    </div>
+                    <div class="pf-data-item">
+                        <span>E-mail</span>
+                        <strong data-profile="email">Ainda não informado</strong>
+                    </div>
+                    <div class="pf-data-item">
+                        <span>Telefone</span>
+                        <strong data-profile="telefone">Ainda não informado</strong>
+                    </div>
+                    <div class="pf-data-item">
+                        <span>Bairro</span>
+                        <strong data-profile="bairro">Ainda não informado</strong>
+                    </div>
+                    <div class="pf-data-item">
+                        <span>Cidade</span>
+                        <strong data-profile="cidade">Ainda não informado</strong>
+                    </div>
+                    <div class="pf-data-item">
+                        <span>Data de nascimento</span>
+                        <strong data-profile="nascimento">Ainda não informado</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SEÇÃO: SOFT SKILLS ===== -->
+            <section class="pf-section">
+                <header class="pf-section-head">
+                    <div>
+                        <h2>Nível de Soft Skills</h2>
+                        <p>Suas habilidades comportamentais avaliadas pelo questionário.</p>
+                    </div>
+                </header>
+
+                <div class="pf-softskills-card">
+                    <div class="pf-softskills-header">
+                        <div class="pf-softskills-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <div class="pf-softskills-info">
+                            <h3>Seu perfil comportamental</h3>
+                            <p>Complete a avaliação para ver seu nível de soft skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="pf-softskills-bar">
+                        <div class="pf-softskills-label">
+                            <span>Nível de Soft Skills:</span>
+                            <strong>4/5</strong>
+                        </div>
+                        <div class="pf-progress">
+                            <div class="pf-progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="pf-softskills-quote">
+                        <p>"Complete sua avaliação comportamental para desbloquear insights personalizados sobre seu perfil profissional e aumentar suas chances de match."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== AÇÕES RÁPIDAS ===== -->
+            <section class="pf-section">
+                <header class="pf-section-head">
+                    <div>
+                        <h2>Ações rápidas</h2>
+                        <p>Acesse as funcionalidades mais usadas.</p>
+                    </div>
+                </header>
+
+                <div class="pf-actions-grid">
+                    <a asp-controller="Candidato" asp-action="Vagas" class="pf-action-card">
+                        <div class="pf-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
+                        </div>
+                        <div class="pf-action-content">
+                            <strong>Buscar vagas</strong>
+                            <span>Encontre oportunidades</span>
+                        </div>
+                    </a>
+
+                    <a asp-controller="Candidato" asp-action="Historico" class="pf-action-card">
+                        <div class="pf-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="pf-action-content">
+                            <strong>Histórico</strong>
+                            <span>Veja suas atividades</span>
+                        </div>
+                    </a>
+
+                    <a asp-controller="Candidato" asp-action="Avaliacao" class="pf-action-card">
+                        <div class="pf-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                        </div>
+                        <div class="pf-action-content">
+                            <strong>Avaliação de perfil</strong>
+                            <span>Complete seu questionário</span>
+                        </div>
+                    </a>
+
+                    <a  asp-controller="Candidato" asp-action="Chat" class="pf-action-card">
+                        <div class="pf-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                        </div>
+                        <div class="pf-action-content">
+                            <strong>Conversas</strong>
+                            <span>Fale com empresas</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ===== SAIR DA CONTA ===== -->
+            <section class="pf-section pf-logout-section">
+                <a asp-controller="Usuario" asp-action="Login" class="pf-btn-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Sair da conta
+                </a>
+            </section>
+        </main>
+
+        <!-- ========== RODAPÉ ========== -->
+        <footer class="pf-footer">
+            <div class="pf-footer-inner">
+                <div class="pf-footer-brand">
+                    <strong>MatchAsCaras</strong>
+                    <p>Conectando talentos às melhores oportunidades do mercado.</p>
+                </div>
+                <div class="pf-footer-links">
+                    <div>
+                        <h4>Navegação</h4>
+                        <ul>
+                            <li><a asp-controller="Candidato" asp-action="Index">Página Principal</a></li>
+                            <li><a asp-controller="Candidato" asp-action="Historico">Histórico</a></li>
+                            <li><a asp-controller="Candidato" asp-action="Vagas">Buscar vagas</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Suporte</h4>
+                        <ul>
+                            <li><a asp-controller="Candidato" asp-action="Ajuda">Central de Ajuda</a></li>
+                            <li><a asp-controller="Home" asp-action="Sobre">Sobre o projeto</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="pf-footer-bottom">
+                <p>© 2026 ConectaVagas. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    @section Scripts{
+        <script src="~/js/script-perfil.js" asp-append-version="true"></script>
+    }

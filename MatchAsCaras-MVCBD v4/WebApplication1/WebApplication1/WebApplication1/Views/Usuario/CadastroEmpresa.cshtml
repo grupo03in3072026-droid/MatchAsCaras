@@ -1,0 +1,257 @@
+﻿@{
+    ViewData["Title"] = "Cadastro de Empresa";
+    Layout = null; // Mantém o design de tela dividida
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | ConectaVagas</title>
+
+    <!-- 1. Tema -->
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+
+    <!-- 2. CSS Global (CONTÉM O MENU FLUTUANTE) -->
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+
+    <!-- 3. CSS Específico do Cadastro (Reutilizado) -->
+    <link rel="stylesheet" href="~/css/style-cadastro.css" asp-append-version="true" />
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Note o data-role="company" aqui. É ele que muda a cor para âmbar! -->
+    <div class="ac" data-role="company">
+
+        <!-- ========== PALCO (ESQUERDA - ÂMBAR) ========== -->
+        <aside class="ac-stage">
+            <svg class="ac-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+                <rect x="80" y="80" width="240" height="240" rx="30" fill="none" stroke="currentColor" stroke-width="16" />
+                <path d="M140 200 L180 240 L260 160" stroke="currentColor" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div class="ac-top">
+                <a asp-controller="Gerente" asp-action="Index" class="ac-logo">
+                    <svg class="ac-logo-mark" viewBox="0 0 54 54" aria-hidden="true">
+                        <rect x="3" y="3" width="48" height="48" rx="12" fill="currentColor" opacity="0.15" />
+                        <path d="M15 27 L23 35 L39 19" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="ac-wordmark">
+                        MatchAsCaras
+                        <span class="ac-sub">Cadastro de empresa</span>
+                    </span>
+                </a>
+                <div class="ac-tools">
+                    <a asp-controller="Gerente" asp-action="Index" class="ac-home">Início</a>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema"></button>
+                </div>
+            </div>
+
+            <div class="ac-message">
+                <h1 data-for="company">Apresente sua<br>empresa.</h1>
+                <p data-for="company">Crie um perfil para publicar oportunidades e encontrar pessoas alinhadas à cultura e às necessidades do seu negócio.</p>
+            </div>
+
+            <div class="ac-switch" role="tablist" aria-label="Tipo de cadastro">
+                <a asp-controller="Usuario" asp-action="Cadastro" asp-route-tipo="candidato" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    Sou candidato
+                </a>
+                <a asp-controller="Usuario" asp-action="CadastroEmpresa" role="tab" aria-current="page" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
+                    </svg>
+                    Sou empresa
+                </a>
+            </div>
+        </aside>
+
+        <!-- ========== PAINEL (DIREITA) ========== -->
+        <main class="ac-panel ac-panel--form">
+            <!-- data-register="company" é o que faz o JS saber que é uma empresa -->
+            <form data-register="company" asp-controller="Usuario" asp-action="CadastroEmpresa" method="post" novalidate>
+
+                <header class="ac-form-head">
+                    <h2>Crie o perfil da sua empresa</h2>
+                    <p>Seus dados ficam salvos neste aparelho. Você pode editar depois.</p>
+                </header>
+
+                <!-- ===== LOGO DA EMPRESA ===== -->
+                <div class="ac-group">Logo da empresa</div>
+                <p class="ac-region-hint">Adicione o logo da sua empresa para aparecer no perfil e nas vagas.</p>
+
+                <div class="ac-logo-upload">
+                    <div class="ac-logo-dropzone" id="logo-dropzone">
+                        <input type="file" id="company-logo" name="company-logo" accept="image/*" hidden>
+                        <div class="ac-logo-preview" id="logo-preview">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <path d="M21 15l-5-5L5 21" />
+                            </svg>
+                            <span>Clique ou arraste uma imagem</span>
+                            <small>PNG, JPG ou SVG (máx. 2MB)</small>
+                        </div>
+                    </div>
+                    <button type="button" class="ac-btn-remove-logo" id="btn-remove-logo" hidden>Remover logo</button>
+                </div>
+
+                <!-- ===== DADOS DA EMPRESA ===== -->
+                <div class="ac-group">Dados da empresa</div>
+
+                <div class="ac-grid">
+                    <div class="ac-field">
+                        <label for="razaoSocial">Razão social</label>
+                        <input type="text" id="razaoSocial" name="razaoSocial" placeholder="Ex: Tech Solutions Ltda">
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="nomeFantasia">Nome fantasia <span class="req">*</span></label>
+                        <input type="text" id="nomeFantasia" name="nomeFantasia" data-rule="required" data-msg="Informe o nome fantasia." placeholder="Ex: Tech Solutions" required>
+                        <small class="ac-error" id="nomeFantasia-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="cnpj">CNPJ</label>
+                        <input type="text" id="cnpj" name="cnpj" data-rule="cnpj" data-mask="cnpj" placeholder="00.000.000/0000-00">
+                        <small class="ac-error" id="cnpj-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="segmento">Segmento</label>
+                        <input type="text" id="segmento" name="segmento" placeholder="Ex: Tecnologia da Informação">
+                    </div>
+
+                    <div class="ac-field full">
+                        <label for="porte">Porte da empresa</label>
+                        <select id="porte" name="porte">
+                            <option value="">Selecione...</option>
+                            <option value="Microempresa">Microempresa</option>
+                            <option value="Pequena empresa">Pequena empresa</option>
+                            <option value="Média empresa">Média empresa</option>
+                            <option value="Grande empresa">Grande empresa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ===== LOCALIZAÇÃO ===== -->
+                <div class="ac-group">Localização</div>
+                <div class="ac-grid">
+                    <div class="ac-field full">
+                        <label for="endereco">Endereço completo</label>
+                        <input type="text" id="endereco" name="endereco" placeholder="Ex: Av. Paulista, 1000 - Bela Vista, São Paulo - SP">
+                    </div>
+                </div>
+
+                <!-- ===== SOBRE A EMPRESA ===== -->
+                <div class="ac-group">Sobre a empresa</div>
+                <div class="ac-grid">
+                    <div class="ac-field full">
+                        <label for="descricao">Descrição da empresa <span class="ac-opt">(opcional)</span></label>
+                        <textarea id="descricao" name="descricao" rows="4" placeholder="Conte um pouco sobre sua empresa, cultura e valores..."></textarea>
+                    </div>
+                </div>
+
+                <!-- ===== CONTATO ===== -->
+                <div class="ac-group">Contato</div>
+                <div class="ac-grid">
+                    <div class="ac-field">
+                        <label for="emailEmpresa">E-mail corporativo <span class="req">*</span></label>
+                        <input type="email" id="emailEmpresa" name="emailEmpresa" data-rule="email" autocomplete="email" placeholder="contato@empresa.com" required>
+                        <small class="ac-error" id="emailEmpresa-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="telefoneEmpresa">Telefone <span class="req">*</span></label>
+                        <input type="tel" id="telefoneEmpresa" name="telefoneEmpresa" data-rule="telefone" data-mask="phone" autocomplete="tel" placeholder="(11) 99999-9999" required>
+                        <small class="ac-error" id="telefoneEmpresa-error" hidden></small>
+                    </div>
+                </div>
+
+                <!-- ===== ACESSO ===== -->
+                <div class="ac-group">Acesso</div>
+                <div class="ac-grid">
+                    <div class="ac-field">
+                        <label for="senha">Senha <span class="req">*</span></label>
+                        <div class="ac-pass">
+                            <input type="password" id="senha" name="senha" data-rule="senha" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+                            <button type="button" data-toggle-pass="senha" data-label="senha" aria-pressed="false">Mostrar</button>
+                        </div>
+                        <small class="ac-hint">Mínimo de 8 caracteres.</small>
+                        <small class="ac-error" id="senha-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="confirmar">Confirmar senha <span class="req">*</span></label>
+                        <div class="ac-pass">
+                            <input type="password" id="confirmar" name="confirmar" data-rule="confirmar" autocomplete="new-password" placeholder="Digite a senha novamente" required>
+                            <button type="button" data-toggle-pass="confirmar" data-label="senha" aria-pressed="false">Mostrar</button>
+                        </div>
+                        <small class="ac-error" id="confirmar-error" hidden></small>
+                    </div>
+                </div>
+
+                <p class="ac-status" id="ac-status" aria-live="polite"></p>
+
+                <button type="submit" class="ac-submit">
+                    Criar perfil da empresa
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <p class="ac-signin">
+                    Já tem conta? <a asp-controller="Usuario" asp-action="Login" asp-route-tipo="empresa">Entrar</a>
+                </p>
+            </form>
+        </main>
+    </div>
+
+    <!-- ================= MENU FLUTUANTE ================= -->
+    <button class="footer-menu-toggle" id="footerMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+    <div class="footer-menu-overlay" id="menuOverlay"></div>
+    <nav class="footer-vertical-menu" id="footerMenu" aria-label="Menu principal">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="menu-close" id="menuCloseBtn" aria-label="Fechar menu">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+            </button>
+        </div>
+        <div class="menu-section">
+            <h4>Navegação</h4>
+            <ul>
+                <li><a asp-controller="Gerente" asp-action="Index">Painel</a></li>
+                <li><a asp-controller="Gerente" asp-action="Vagas">Minhas vagas</a></li>
+                <li><a asp-controller="Gerente" asp-action="Candidatos">Candidatos</a></li>
+                <li><a asp-controller="Gerente" asp-action="Chat">Conversas</a></li>
+                <li><a asp-controller="Gerente" asp-action="PerfilEmpresa">Perfil da empresa</a></li>
+            </ul>
+        </div>
+        <div class="menu-section">
+            <h4>Precisa criar uma vaga?</h4>
+            <ul>
+                <li><a asp-controller="Gerente" asp-action="CriarVaga">Criação de vagas</a></li>
+            </ul>
+        </div>
+        <div class="menu-footer">
+            <p>Conectando talentos às melhores oportunidades.</p>
+            <p class="copyright">© 2026 ConectaVagas</p>
+        </div>
+    </nav>
+
+    <!-- Scripts (Reutiliza os mesmos da página de candidato) -->
+    <script src="~/js/global.js" asp-append-version="true"></script>
+    <script src="~/js/script-cadastro.js" asp-append-version="true"></script>
+
+</body>
+</html>

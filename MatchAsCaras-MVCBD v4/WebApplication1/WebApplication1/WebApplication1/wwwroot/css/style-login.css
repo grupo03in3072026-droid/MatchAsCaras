@@ -1,0 +1,611 @@
+﻿@import url("theme.css");
+
+/* =====================================================
+   Login (Login.cshtml)
+   Tela dividida: o palco muda de cor e de mensagem conforme
+   o tipo de acesso (candidato ou empresa).
+===================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+/* Cores que mudam com o tipo de acesso */
+.ac {
+    --ac-bg: var(--color-primary-dark);
+    --ac-ink: var(--color-white);
+    --ac-lens: #f5a623;
+    --ac-face: #1d1500;
+    --ac-danger: #ff6b6b;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    min-height: 100svh;
+}
+
+    .ac[data-role="company"] {
+        --ac-bg: #f5a623;
+        --ac-ink: #1d1500;
+        --ac-lens: #ffffff;
+    }
+
+[data-theme="light"] .ac {
+    --ac-danger: #b3261e;
+}
+
+/* Alternância de conteúdo por tipo de acesso */
+.ac[data-role="candidate"] [data-for="company"],
+.ac[data-role="company"] [data-for="candidate"] {
+    display: none;
+}
+
+:where(.ac a, .ac button, .ac input, .ac-dialog button, .ac-dialog input):focus-visible {
+    outline: 3px solid var(--color-primary-hover);
+    outline-offset: 3px;
+}
+
+.ac-stage :focus-visible {
+    outline-color: var(--ac-ink);
+}
+
+/* ---------- Palco ---------- */
+.ac-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    overflow: hidden;
+    padding: clamp(24px, 3.5vw, 48px);
+    background: var(--ac-bg);
+    color: var(--ac-ink);
+}
+
+.ac-bigmark {
+    position: absolute;
+    right: -26%;
+    bottom: -18%;
+    width: min(130%, 820px);
+    aspect-ratio: 1;
+    color: var(--ac-ink);
+    --ac-lens: currentColor;
+    --ac-face: var(--ac-bg);
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.ac-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ac-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ac-logo-mark {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+}
+
+.ac-wordmark {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.ac-sub {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.ac-tools {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ac-home {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.theme-toggle {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    border: 2px solid currentColor;
+    border-radius: 13px;
+    cursor: pointer;
+}
+
+    .theme-toggle::after {
+        content: '⏾';
+        position: absolute;
+        top: 0;
+        left: 3px;
+        font-size: 14px;
+        line-height: 22px;
+        transition: transform 0.25s ease;
+    }
+
+[data-theme="light"] .theme-toggle::after {
+    content: '☀︎';
+    transform: translateX(22px);
+}
+
+.ac-message {
+    position: relative;
+    z-index: 1;
+}
+
+    .ac-message h1 {
+        margin: 0;
+        font-size: clamp(2.75rem, 1rem + 7vw, 7rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+    }
+
+    .ac-message p {
+        max-width: 30ch;
+        margin: 24px 0 0;
+        font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.375rem);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+/* ---------- Painel ---------- */
+.ac-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 64px) clamp(20px, 4vw, 48px);
+}
+
+/* Alternância com BOTÕES (Login) */
+.ac-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border: 3px solid var(--color-text);
+    border-radius: 16px;
+}
+
+    .ac-switch button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 12px;
+        border: 0;
+        background: transparent;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+        .ac-switch button svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .ac-switch button[aria-selected="true"] {
+            background: var(--color-text);
+            color: var(--color-background);
+        }
+
+/* Botão Gov.br */
+.ac-govbr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border: 3px solid var(--color-text);
+    border-radius: 14px;
+    background: #1351b4;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+    .ac-govbr svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+    }
+
+#ac-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ac[data-role="candidate"] #ac-form::before {
+    content: 'ou entre com e-mail e senha';
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.ac-field label,
+.gb-step label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    font-weight: 800;
+}
+
+.ac-field input,
+.gb-step input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 2px solid var(--color-border-accent);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1.0625rem;
+}
+
+    .ac-field input::placeholder,
+    .gb-step input::placeholder {
+        color: var(--color-text-soft);
+    }
+
+    .ac-field input[aria-invalid="true"] {
+        border-color: var(--ac-danger);
+    }
+
+.ac-pass {
+    position: relative;
+}
+
+    .ac-pass input {
+        padding-right: 96px;
+    }
+
+    .ac-pass button {
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        transform: translateY(-50%);
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+    }
+
+.ac-error {
+    margin: 8px 0 0;
+    color: var(--ac-danger);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.ac-remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .ac-remember input {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        accent-color: var(--color-primary);
+    }
+
+.ac-submit {
+    width: 100%;
+    padding: 18px;
+    border: 3px solid var(--color-text);
+    border-radius: 14px;
+    background: var(--ac-bg);
+    color: var(--ac-ink);
+    box-shadow: 5px 5px 0 var(--color-primary);;
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+    .ac-submit:hover:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 3px 3px 0 var(--color-primary);;
+    }
+
+    .ac-submit:disabled {
+        opacity: 0.7;
+        cursor: progress;
+    }
+
+.ac-status {
+    min-height: 1.4em;
+    margin: -4px 0 0;
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: center;
+}
+
+.ac-demo {
+    align-self: center;
+    padding: 6px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+    .ac-demo:hover {
+        color: var(--color-text);
+    }
+
+/* ---------- Atalhos ---------- */
+.ac-shortcuts {
+    padding-top: 20px;
+    border-top: 2px solid var(--color-border-accent);
+}
+
+    .ac-shortcuts h2 {
+        margin: 0 0 12px;
+        color: var(--color-text-muted);
+        font-size: 0.8125rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .ac-shortcuts ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ac-shortcuts a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        height: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--color-border-accent);
+        border-radius: 12px;
+        color: var(--color-text);
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 1.25;
+        text-decoration: none;
+    }
+
+        .ac-shortcuts a i {
+            font-style: normal;
+            font-size: 1.125rem;
+        }
+
+        .ac-shortcuts a:hover {
+            border-color: var(--ac-bg);
+            background: var(--ac-bg);
+            color: var(--ac-ink);
+        }
+
+/* ---------- Gov.br Modal ---------- */
+.ac-dialog {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    padding: 32px;
+    border: 3px solid var(--color-text);
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+    .ac-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+    }
+
+.ac-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+    .ac-dialog-close svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+    }
+
+.gb-head {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.gb-brand {
+    margin: 0 0 8px;
+    color: #6f9bff;
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+[data-theme="light"] .gb-brand {
+    color: #1351b4;
+}
+
+.gb-head h2 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+}
+
+.gb-head p:last-child {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+}
+
+.gb-step {
+    display: none;
+}
+
+    .gb-step.is-active {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+.gb-state.is-active {
+    align-items: center;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.gb-state svg {
+    width: 56px;
+    height: 56px;
+    fill: var(--color-success);
+}
+
+.gb-btn {
+    padding: 14px;
+    border: 2px solid #1351b4;
+    border-radius: 12px;
+    background: #1351b4;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.gb-btn--ghost {
+    background: transparent;
+    color: var(--color-text);
+    border-color: var(--color-border-accent);
+}
+
+.gb-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--color-border-accent);
+    border-top-color: #1351b4;
+    border-radius: 50%;
+    animation: gb-spin 1s linear infinite;
+}
+
+@keyframes gb-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+    .ac {
+        grid-template-columns: 1fr;
+    }
+
+    .ac-stage {
+        gap: 28px;
+        min-height: 0;
+    }
+
+    .ac-message h1 {
+        font-size: clamp(2.25rem, 10vw, 3.75rem);
+    }
+
+    .ac-bigmark {
+        right: -22%;
+        bottom: -34%;
+        width: 90%;
+    }
+
+    .ac-panel {
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ac-home {
+        display: none;
+    }
+
+    .ac-shortcuts ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ac *,
+    .ac-dialog * {
+        transition: none !important;
+    }
+}

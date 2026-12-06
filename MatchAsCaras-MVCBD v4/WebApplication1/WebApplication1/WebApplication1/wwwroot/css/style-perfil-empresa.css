@@ -1,0 +1,914 @@
+﻿/* =====================================================
+   Perfil da Empresa (PerfilEmpresa.cshtml)
+   Layout em coluna única (hero + main), compatível
+   com o cadastro de empresa e vagas-gerente.
+===================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--color-primary-hover);
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   RAIZ — coluna única
+===================================================== */
+.pe {
+    --pe-bg: var(--color-primary-dark);
+    --pe-ink: #ffffff;
+    --pe-line: rgba(255, 255, 255, .2);
+    --pe-ghost: rgba(255, 255, 255, .08);
+    --pe-accent: #f5a623;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.pe-hero {
+    position: relative;
+    padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 72px) clamp(40px, 6vw, 64px);
+    background: var(--pe-bg);
+    color: var(--pe-ink);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+    .pe-hero :focus-visible {
+        outline-color: var(--pe-ink);
+    }
+
+.pe-mark {
+    position: absolute;
+    right: -15%;
+    bottom: -30%;
+    width: min(70%, 620px);
+    aspect-ratio: 1;
+    color: var(--pe-ink);
+    opacity: .07;
+    pointer-events: none;
+}
+
+/* ---- Topo ---- */
+.pe-top {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pe-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.pe-logo-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 13px;
+    background: var(--pe-ink);
+    color: var(--pe-bg);
+}
+
+    .pe-logo-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+.pe-logo-text {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.pe-logo-sub {
+    display: block;
+    margin-top: 5px;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .7;
+}
+
+.pe-tools {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pe-home {
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+    opacity: .85;
+    transition: opacity .2s;
+}
+
+    .pe-home:hover {
+        opacity: 1;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+
+
+[data-theme="light"] .theme-toggle::after {
+    
+    transform: translateX(24px);
+}
+
+/* ---- Cabeçalho da empresa ---- */
+.pe-company-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+    flex-wrap: wrap;
+}
+
+.pe-company-logo {
+    width: 120px;
+    height: 120px;
+    flex: none;
+    border-radius: 22px;
+    background: var(--pe-ink);
+    color: var(--pe-bg);
+    display: grid;
+    place-items: center;
+    font-size: 3rem;
+    font-weight: 800;
+    overflow: hidden;
+    border: 3px solid var(--pe-ink);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .35);
+}
+
+    .pe-company-logo span {
+        font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+    }
+
+    .pe-company-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.pe-company-info {
+    flex: 1;
+    min-width: 280px;
+}
+
+.pe-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--pe-line);
+    border-radius: 99px;
+    background: var(--pe-ghost);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+    .pe-badge svg {
+        width: 14px;
+        height: 14px;
+    }
+
+.pe-company-info h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 1rem + 3vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+}
+
+.pe-tagline {
+    margin: 0 0 18px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    opacity: .85;
+    max-width: 52ch;
+}
+
+.pe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+}
+
+.pe-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    opacity: .9;
+}
+
+    .pe-meta-item svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        opacity: .85;
+    }
+
+/* ---- Ações ---- */
+.pe-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.pe-btn-primary, .pe-btn-ghost, .pe-btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .2s, background .2s, border-color .2s;
+    border: 1px solid transparent;
+}
+
+.pe-btn-primary {
+    background: var(--pe-ink);
+    color: var(--pe-bg);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+
+    .pe-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+    }
+
+.pe-btn-ghost {
+    background: transparent;
+    color: var(--pe-ink);
+    border-color: var(--pe-line);
+}
+
+    .pe-btn-ghost:hover {
+        background: var(--pe-ghost);
+        border-color: var(--pe-ink);
+    }
+
+.pe-btn-logout {
+    background: transparent;
+    color: var(--pe-ink);
+    border-color: transparent;
+    opacity: .85;
+}
+
+    .pe-btn-logout:hover {
+        color: #ff6b6b;
+        opacity: 1;
+    }
+
+    .pe-btn-primary svg, .pe-btn-ghost svg, .pe-btn-logout svg {
+        width: 17px;
+        height: 17px;
+    }
+
+/* =====================================================
+   STATS
+===================================================== */
+.pe-stats-section {
+    padding: clamp(24px, 3vw, 36px) clamp(20px, 5vw, 72px);
+    background: var(--color-background-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.pe-stats {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pe-stat {
+    padding: 20px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 14px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .pe-stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px var(--color-primary-shadow-soft);
+    }
+
+    .pe-stat strong {
+        display: block;
+        font-size: clamp(1.75rem, 1rem + 1.5vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 6px;
+        color: var(--color-primary);
+    }
+
+    .pe-stat span {
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+    }
+
+/* =====================================================
+   MAIN
+===================================================== */
+.pe-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: clamp(32px, 4vw, 56px) clamp(20px, 5vw, 72px);
+    background: var(--color-background);
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.pe-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pe-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--color-border-strong);
+    flex-wrap: wrap;
+}
+
+.pe-kicker {
+    display: block;
+    margin-bottom: 6px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--color-primary-hover);
+}
+
+.pe-section-head h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+}
+
+.pe-section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-primary-hover);
+    transition: color .2s;
+}
+
+    .pe-section-link svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .pe-section-link:hover {
+        color: var(--color-primary);
+    }
+
+.pe-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+    .pe-rating-summary strong {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--color-primary);
+    }
+
+.pe-rating-stars {
+    color: var(--color-star);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.pe-rating-summary span {
+    font-size: .82rem;
+    color: var(--color-text-muted);
+}
+
+/* =====================================================
+   SOBRE, CULTURA, BENEFÍCIOS, VAGAS, AVALIAÇÕES, CONTATO
+===================================================== */
+.pe-about-card {
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 16px;
+}
+
+    .pe-about-card p {
+        margin: 0;
+        font-size: .95rem;
+        line-height: 1.7;
+        color: var(--color-text-muted);
+        white-space: pre-wrap;
+    }
+
+.pe-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pe-value-card {
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 16px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+    .pe-value-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px var(--color-primary-shadow-soft);
+        border-color: var(--color-primary);
+    }
+
+.pe-value-icon {
+    font-size: 2.25rem;
+    margin-bottom: 12px;
+}
+
+.pe-value-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.pe-value-card p {
+    margin: 0;
+    font-size: .85rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+}
+
+.pe-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.benefit-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    transition: transform .2s, border-color .2s;
+}
+
+    .benefit-card:hover {
+        transform: translateX(4px);
+        border-color: var(--color-primary);
+    }
+
+.benefit-icon {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--color-primary-glass);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+}
+
+.benefit-card span {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.pe-vacancies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.vacancy-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+    .vacancy-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px var(--color-primary-shadow-soft);
+        border-color: var(--color-primary);
+    }
+
+.vacancy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+    .vacancy-header h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+        line-height: 1.3;
+        flex: 1;
+    }
+
+.status-badge {
+    flex: none;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: .7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+}
+
+    .status-badge.ativa {
+        background: rgba(0, 200, 83, .15);
+        color: var(--color-success);
+    }
+
+    .status-badge.pausada {
+        background: rgba(245, 166, 35, .15);
+        color: var(--color-warning);
+    }
+
+.vacancy-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vacancy-tag {
+    padding: 4px 10px;
+    background: var(--color-primary-glass);
+    border: 1px solid var(--color-border);
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.vacancy-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 12px;
+    background: var(--color-background);
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+}
+
+.vacancy-stat {
+    text-align: center;
+}
+
+    .vacancy-stat strong {
+        display: block;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--color-primary);
+        margin-bottom: 2px;
+    }
+
+    .vacancy-stat span {
+        font-size: .68rem;
+        color: var(--color-text-soft);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: .04em;
+    }
+
+.pe-reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.review-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .review-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px var(--color-primary-shadow-soft);
+    }
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-avatar {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--color-white);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.review-info h4 {
+    margin: 0 0 3px;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.review-info span {
+    font-size: .78rem;
+    color: var(--color-text-soft);
+}
+
+.review-stars {
+    color: var(--color-star);
+    font-size: .95rem;
+    letter-spacing: 1px;
+}
+
+.review-text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.review-date {
+    margin-top: 10px;
+    font-size: .75rem;
+    color: var(--color-text-soft);
+}
+
+.pe-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pe-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 14px;
+    transition: transform .2s, border-color .2s;
+}
+
+    .pe-contact-item:hover {
+        transform: translateX(4px);
+        border-color: var(--color-primary);
+    }
+
+.pe-contact-icon {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--color-primary-glass);
+    color: var(--color-primary);
+    display: grid;
+    place-items: center;
+}
+
+    .pe-contact-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+.pe-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+    .pe-contact-info span {
+        font-size: .7rem;
+        color: var(--color-text-soft);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: .06em;
+    }
+
+    .pe-contact-info strong {
+        font-size: .92rem;
+        font-weight: 700;
+        color: var(--color-text);
+        word-break: break-word;
+    }
+
+.pe-panel-foot {
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+    .pe-panel-foot p {
+        margin: 0;
+        font-size: .78rem;
+        color: var(--color-text-soft);
+    }
+
+    .pe-panel-foot a {
+        color: var(--color-primary-hover);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .pe-panel-foot a:hover {
+            text-decoration: underline;
+        }
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+@media (max-width: 900px) {
+    .pe-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pe-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pe-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .pe-hero {
+        padding: 24px 18px 36px;
+    }
+
+    .pe-company-head {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .pe-company-info h1 {
+        font-size: 2rem;
+    }
+
+    .pe-meta {
+        justify-content: center;
+    }
+
+    .pe-actions {
+        justify-content: center;
+    }
+
+    .pe-main {
+        padding: 28px 18px 60px;
+    }
+
+    .pe-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pe-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pe-btn-primary, .pe-btn-ghost, .pe-btn-logout {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .pe-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pe-stat strong {
+        font-size: 1.5rem;
+    }
+
+    .pe-company-logo {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

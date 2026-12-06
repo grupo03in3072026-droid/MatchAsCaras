@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Mensagens";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | MatchAsCaras</title>
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style-chat-candidato.css" asp-append-version="true" />
+</head>
+<body data-role="candidate">
+
+    <nav class="ch-nav">
+        <a asp-controller="Candidato" asp-action="Index" class="ch-nav-logo">
+            <svg viewBox="0 0 54 54" aria-hidden="true">
+                <rect x="3" y="3" width="48" height="48" rx="12" fill="currentColor" opacity="0.15" />
+                <path d="M15 27 L23 35 L39 19" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>MatchAsCaras</span>
+        </a>
+        <div class="ch-nav-actions">
+            <a asp-controller="Candidato" asp-action="Index" class="ch-nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                Início
+            </a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema"></button>
+        </div>
+    </nav>
+
+    <div class="ch-app">
+        <aside class="ch-side" id="ch-side">
+            <div class="ch-side-head">
+                <h2>Conversas</h2>
+                <span class="ch-count" id="conv-count">0</span>
+            </div>
+            <div class="ch-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+                <input type="search" id="search-conversations" placeholder="Buscar empresa...">
+            </div>
+            <div class="ch-conv-list" id="conversations-list"></div>
+        </aside>
+
+        <section class="ch-main">
+            <header class="ch-head" id="chat-header">
+                <button class="ch-back-btn" id="ch-back-btn" aria-label="Voltar para lista">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </button>
+                <div class="ch-head-user">
+                    <div class="ch-avatar company" id="chat-header-avatar"><span>T</span></div>
+                    <div class="ch-head-info">
+                        <strong id="chat-header-name">Selecione uma conversa</strong>
+                        <span class="ch-head-vaga" id="chat-header-vaga">—</span>
+                    </div>
+                </div>
+                <div class="ch-head-actions">
+                    <button class="ch-icon-btn" id="btn-attach" title="Enviar imagem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" /></svg>
+                    </button>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+            </header>
+
+            <div class="ch-messages" id="chat-messages">
+                <div class="ch-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                    <h3>Suas conversas aparecerão aqui</h3>
+                    <p>Selecione uma empresa na lista para começar.</p>
+                </div>
+            </div>
+
+            <footer class="ch-input">
+                <div class="ch-input-wrap">
+                    <button class="ch-input-attach" id="btn-input-attach" title="Anexar imagem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" /></svg>
+                    </button>
+                    <input type="text" id="message-input" placeholder="Digite sua mensagem..." autocomplete="off">
+                    <button class="ch-send-btn" id="send-btn" title="Enviar">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+                    </button>
+                </div>
+                <div class="ch-image-preview" id="image-preview" hidden>
+                    <img id="preview-img" alt="Preview">
+                    <button type="button" id="btn-remove-image" title="Remover">✕</button>
+                </div>
+            </footer>
+        </section>
+    </div>
+        <script src="~/js/script-chat-core.js" asp-append-version="true"></script>
+        <script src="~/js/script-chat-candidato.js" asp-append-version="true"></script>
+    
+</body>
+</html>

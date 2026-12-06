@@ -1,0 +1,246 @@
+﻿@{
+    ViewData["Title"] = "Buscar Candidatos";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/style-candidatos.css" />
+}
+<!-- HERO / BUSCA PRINCIPAL -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="badge">
+            <svg viewBox="0 0 24 24" fill="#7c5cfc"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>
+            <span>Encontre talentos</span>
+        </div>
+        <h1>Busque o <span>candidato ideal</span></h1>
+        <p>Pesquise entre centenas de profissionais com base em habilidades, formação, localização e muito mais.</p>
+        <div class="hero-divider"></div>
+    </div>
+
+    <div class="main-search">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="#8a8db0"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
+            <input type="text" id="main-search-input" placeholder="Buscar por nome, habilidade ou palavra-chave...">
+        </div>
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="#8a8db0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>
+            <input type="text" id="location-input" placeholder="Cidade ou estado...">
+        </div>
+        <button class="btn-search" id="btn-main-search">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
+            Pesquisar
+        </button>
+    </div>
+</section>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<section class="search-layout">
+
+    <!-- SIDEBAR DE FILTROS -->
+    <aside class="filters-sidebar">
+        <div class="filters-header">
+            <h3>Filtros</h3>
+            <button class="btn-clear-filters" id="btn-clear-filters">Limpar</button>
+        </div>
+
+        <!-- Filtro: Formação -->
+        <div class="filter-group">
+            <h4>Formação</h4>
+            <div class="filter-options" id="filter-education">
+                <label class="filter-option">
+                    <input type="checkbox" value="Ensino Médio">
+                    <span>Ensino Médio</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Técnico">
+                    <span>Técnico</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Superior Incompleto">
+                    <span>Superior Incompleto</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Superior Completo">
+                    <span>Superior Completo</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Pós-graduação">
+                    <span>Pós-graduação</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Filtro: Área de Atuação -->
+        <div class="filter-group">
+            <h4>Área de Atuação</h4>
+            <div class="filter-options" id="filter-area">
+                <label class="filter-option">
+                    <input type="checkbox" value="TI">
+                    <span>Tecnologia</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Design">
+                    <span>Design</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Marketing">
+                    <span>Marketing</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Administrativo">
+                    <span>Administrativo</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Vendas">
+                    <span>Vendas</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="RH">
+                    <span>Recursos Humanos</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Financeiro">
+                    <span>Financeiro</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Filtro: Disponibilidade -->
+        <div class="filter-group">
+            <h4>Disponibilidade</h4>
+            <div class="filter-options" id="filter-availability">
+                <label class="filter-option">
+                    <input type="checkbox" value="Integral">
+                    <span>Tempo Integral</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Meio Período">
+                    <span>Meio Período</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Estágio">
+                    <span>Estágio</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Freelance">
+                    <span>Freelance</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Filtro: Nível de Experiência -->
+        <div class="filter-group">
+            <h4>Nível de Experiência</h4>
+            <div class="filter-options" id="filter-level">
+                <label class="filter-option">
+                    <input type="checkbox" value="Sem experiência">
+                    <span>Sem experiência</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="Até 1 ano">
+                    <span>Até 1 ano</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="1-3 anos">
+                    <span>1 a 3 anos</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="3-5 anos">
+                    <span>3 a 5 anos</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="5+ anos">
+                    <span>Mais de 5 anos</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Filtro: Pretensão Salarial -->
+        <div class="filter-group">
+            <h4>Pretensão Salarial</h4>
+            <div class="filter-options" id="filter-salary">
+                <label class="filter-option">
+                    <input type="checkbox" value="0-2000">
+                    <span>Até R$ 2.000</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="2000-4000">
+                    <span>R$ 2.000 - R$ 4.000</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="4000-7000">
+                    <span>R$ 4.000 - R$ 7.000</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="7000-12000">
+                    <span>R$ 7.000 - R$ 12.000</span>
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" value="12000+">
+                    <span>Acima de R$ 12.000</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Filtro: Match -->
+        <div class="filter-group">
+            <h4>Match mínimo</h4>
+            <div class="match-slider">
+                <input type="range" id="match-slider" min="0" max="100" value="0" step="5">
+                <div class="match-values">
+                    <span>0%</span>
+                    <span id="match-value">0%</span>
+                    <span>100%</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RESULTADOS -->
+    <main class="results-area">
+        <div class="results-header">
+            <div class="results-info">
+                <h2 id="results-count">0 candidatos encontrados</h2>
+                <p id="results-subtitle">Ajuste os filtros para refinar sua busca</p>
+            </div>
+            <div class="sort-control">
+                <label for="sort-select">Ordenar por:</label>
+                <select id="sort-select">
+                    <option value="relevance">Relevância</option>
+                    <option value="match">Maior Match</option>
+                    <option value="salary-asc">Menor pretensão</option>
+                    <option value="salary-desc">Maior pretensão</option>
+                    <option value="recent">Mais recentes</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-grid" id="results-grid">
+            <!-- Cards serão injetados via JavaScript -->
+        </div>
+
+        <!-- Estado vazio -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="#7c5cfc"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>
+            <h3>Nenhum candidato encontrado</h3>
+            <p>Tente ajustar seus filtros ou buscar por outros termos.</p>
+            <button class="btn-clear-filters-large" id="btn-clear-all">Limpar todos os filtros</button>
+        </div>
+    </main>
+</section>
+
+<!-- MODAL DE DETALHES DO CANDIDATO -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="candidate-modal">
+        <button class="modal-close" id="modal-close">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+        </button>
+        <div class="modal-content" id="modal-content">
+            <!-- Conteúdo injetado via JS -->
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/script-candidato.js" asp-append-version="true"></script>
+}

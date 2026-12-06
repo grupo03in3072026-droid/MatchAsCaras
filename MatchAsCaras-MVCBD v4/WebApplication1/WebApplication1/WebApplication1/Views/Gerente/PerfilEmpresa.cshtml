@@ -1,0 +1,227 @@
+﻿@{
+    ViewData["Title"] = "Perfil da Empresa";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/style-perfil-empresa.css" asp-append-version="true" />
+}
+
+<div class="pe">
+
+    <!-- ================= HERO ================= -->
+    <header class="pe-hero">
+        <svg class="pe-mark" viewBox="0 0 400 400" aria-hidden="true">
+            <rect x="80" y="80" width="240" height="240" rx="30" fill="none" stroke="currentColor" stroke-width="16" />
+            <path d="M140 200 L180 240 L260 160" stroke="currentColor" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Cabeçalho da empresa -->
+        <div class="pe-company-head">
+            <div class="pe-company-logo" id="company-logo-container">
+                <span id="company-initial">T</span>
+            </div>
+            <div class="pe-company-info">
+                <span class="pe-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                    Perfil Verificado
+                </span>
+                <h1 id="company-name">Tech Solutions Ltda</h1>
+                <p class="pe-tagline" id="company-tagline">Inovação em tecnologia para transformar o futuro</p>
+                <div class="pe-meta">
+                    <span class="pe-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span id="company-location">São Paulo - SP</span>
+                    </span>
+                    <span class="pe-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                        <span id="company-segment">Tecnologia da Informação</span>
+                    </span>
+                    <span class="pe-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span id="company-size">Média empresa</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações -->
+        <div class="pe-actions">
+            <a asp-controller="Usuario" asp-action="Index" class="pe-btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                Editar perfil
+            </a>
+            <a asp-controller="Gerente" asp-action="CriarVaga" class="pe-btn-ghost">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                Publicar vaga
+            </a>
+            <a asp-controller="Usuario" asp-action="Logout" class="pe-btn-logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Sair da conta
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= STATS ================= -->
+    <section class="pe-stats-section">
+        <div class="pe-stats">
+            <div class="pe-stat"><strong id="stat-vagas">12</strong><span>Vagas ativas</span></div>
+            <div class="pe-stat"><strong id="stat-candidatos">247</strong><span>Candidaturas</span></div>
+            <div class="pe-stat"><strong id="stat-contratados">18</strong><span>Contratações</span></div>
+            <div class="pe-stat"><strong id="stat-avaliacao">4.8</strong><span>Avaliação média</span></div>
+        </div>
+    </section>
+
+    <!-- ================= CONTEÚDO ================= -->
+    <main class="pe-main">
+
+        <!-- Sobre -->
+        <section class="pe-section">
+            <header class="pe-section-head">
+                <div>
+                    <span class="pe-kicker">Quem somos</span>
+                    <h2>Sobre a empresa</h2>
+                </div>
+            </header>
+            <div class="pe-about-card">
+                <p id="company-about">A Tech Solutions Ltda é uma empresa líder em soluções tecnológicas...</p>
+            </div>
+        </section>
+
+        <!-- Cultura -->
+        <section class="pe-section">
+            <header class="pe-section-head">
+                <div>
+                    <span class="pe-kicker">Nossos valores</span>
+                    <h2>Cultura e valores</h2>
+                </div>
+            </header>
+            <div class="pe-values-grid">
+                <div class="pe-value-card"><div class="pe-value-icon">💡</div><h3>Inovação</h3><p>Buscamos constantemente novas soluções e tecnologias para superar desafios.</p></div>
+                <div class="pe-value-card"><div class="pe-value-icon">🤝</div><h3>Colaboração</h3><p>Acreditamos que os melhores resultados vêm do trabalho em equipe.</p></div>
+                <div class="pe-value-card"><div class="pe-value-icon">⚖️</div><h3>Ética</h3><p>Agimos com transparência, integridade e responsabilidade em tudo que fazemos.</p></div>
+                <div class="pe-value-card"><div class="pe-value-icon">📚</div><h3>Aprendizado</h3><p>Incentivamos o desenvolvimento contínuo e a curiosidade intelectual.</p></div>
+            </div>
+        </section>
+
+        <!-- Benefícios -->
+        <section class="pe-section">
+            <header class="pe-section-head">
+                <div>
+                    <span class="pe-kicker">O que oferecemos</span>
+                    <h2>Benefícios</h2>
+                </div>
+            </header>
+            <div class="pe-benefits-grid" id="benefits-grid"></div>
+        </section>
+
+        <!-- Vagas Ativas -->
+        <section class="pe-section">
+            <header class="pe-section-head">
+                <div>
+                    <span class="pe-kicker">Oportunidades</span>
+                    <h2>Vagas ativas</h2>
+                </div>
+                <a asp-controller="Gerente" asp-action="Vagas" class="pe-section-link">
+                    Ver todas
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </header>
+            <div class="pe-vacancies-grid" id="vacancies-grid"></div>
+        </section>
+
+        <!-- Avaliações -->
+        <section class="pe-section">
+            <header class="pe-section-head">
+                <div>
+                    <span class="pe-kicker">Feedback</span>
+                    <h2>Avaliações de candidatos</h2>
+                </div>
+                <div class="pe-rating-summary">
+                    <strong id="rating-score">4.8</strong>
+                    <div class="pe-rating-stars">★★★★★</div>
+                    <span>Baseado em 127 avaliações</span>
+                </div>
+            </header>
+            <div class="pe-reviews-list" id="reviews-list"></div>
+        </section>
+
+        <!-- Contato -->
+        <section class="pe-section">
+            <header class="pe-section-head">
+                <div>
+                    <span class="pe-kicker">Fale conosco</span>
+                    <h2>Informações de contato</h2>
+                </div>
+            </header>
+            <div class="pe-contact-grid">
+                <div class="pe-contact-item">
+                    <div class="pe-contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </div>
+                    <div class="pe-contact-info"><span>Endereço</span><strong id="company-address">Av. Paulista, 1000 - Bela Vista, São Paulo - SP</strong></div>
+                </div>
+                <div class="pe-contact-item">
+                    <div class="pe-contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </div>
+                    <div class="pe-contact-info"><span>E-mail corporativo</span><strong id="company-email">contato@techsolutions.com.br</strong></div>
+                </div>
+                <div class="pe-contact-item">
+                    <div class="pe-contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                    </div>
+                    <div class="pe-contact-info"><span>Telefone</span><strong id="company-phone">(11) 3456-7890</strong></div>
+                </div>
+                <div class="pe-contact-item">
+                    <div class="pe-contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <div class="pe-contact-info"><span>Website</span><strong id="company-website">www.techsolutions.com.br</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pe-panel-foot">
+            <p>Seu perfil público é visto pelos candidatos. <a asp-controller="Gerente" asp-action="Ajuda">Precisa de ajuda?</a></p>
+        </footer>
+    </main>
+</div>
+
+@section Scripts {
+    <script src="~/js/script-perfil-empresa.js" asp-append-version="true"></script>
+}

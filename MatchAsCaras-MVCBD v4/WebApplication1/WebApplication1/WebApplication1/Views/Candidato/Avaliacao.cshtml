@@ -1,0 +1,233 @@
+﻿@{
+    ViewData["Title"] = "Avaliação de Perfil";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/style-avaliacao.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+}
+
+<div class="av">
+    <!-- ========== HERO COMPACTO ========== -->
+    <section class="av-hero">
+        <svg class="av-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="170" cy="170" r="120" fill="none" stroke="currentColor" stroke-width="18" />
+            <line x1="255" y1="255" x2="360" y2="360" stroke="currentColor" stroke-width="24" stroke-linecap="round" />
+            <circle cx="170" cy="170" r="60" fill="none" stroke="currentColor" stroke-width="8" opacity="0.5" />
+        </svg>
+        <div class="av-hero-content">
+            <h1>Descubra seu<br>potencial profissional.</h1>
+            <p>Responda a algumas perguntas rápidas sobre seu comportamento e habilidades. Quanto mais preciso, melhores serão as vagas recomendadas para você.</p>
+        </div>
+    </section>
+
+    <!-- ========== FAIXA "COMO FUNCIONA" ========== -->
+    <section class="av-howto">
+        <div class="av-howto-inner">
+            <div class="av-howto-item"><div class="av-howto-num">1</div><div><strong>Responda</strong><span>Perguntas rápidas</span></div></div>
+            <div class="av-howto-item"><div class="av-howto-num">2</div><div><strong>Analise</strong><span>Seu perfil</span></div></div>
+            <div class="av-howto-item"><div class="av-howto-num">3</div><div><strong>Receba</strong><span>Recomendações</span></div></div>
+            <div class="av-howto-item"><div class="av-howto-num">4</div><div><strong>Conecte-se</strong><span>Com empresas</span></div></div>
+        </div>
+    </section>
+
+    <!-- ========== AVALIAÇÃO ========== -->
+    <section class="av-evaluation">
+        <div class="evaluation-container">
+            <div class="progress-header">
+                <ul class="stepper">
+                    <li class="is-current" id="stepper-1"><span class="stepper-num">1</span><span class="stepper-label">Comportamental</span></li>
+                    <li id="stepper-2"><span class="stepper-num">2</span><span class="stepper-label">Experiência</span></li>
+                    <li id="stepper-3"><span class="stepper-num">3</span><span class="stepper-label">Habilidades</span></li>
+                    <li id="stepper-4"><span class="stepper-num">4</span><span class="stepper-label">Revisão</span></li>
+                </ul>
+                <div class="progress-info">
+                    <span class="progress-text" id="progress-text">Pergunta 1 de 4</span>
+                    <span>25%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 25%"></div></div>
+            </div>
+
+            <form class="evaluation-form" asp-controller="Candidato" asp-action="Avaliacao" method="post" novalidate>
+                <!-- ETAPA 1 -->
+                <div class="form-step active" id="step1">
+                    <h2>Como você age no trabalho?</h2>
+                    <p class="step-description">Não existe resposta certa ou errada. Escolha a opção que mais se parece com você.</p>
+
+                    <fieldset class="behavior-question active" data-question="1">
+                        <legend>Quando surge um problema inesperado no projeto, qual é sua primeira reação?</legend>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q1" value="A" required><span class="option-body"><span class="option-key">A</span> Analiso a situação com calma antes de agir.</span></label>
+                            <label class="option"><input type="radio" name="q1" value="B"><span class="option-body"><span class="option-key">B</span> Peço ajuda imediatamente à minha equipe.</span></label>
+                            <label class="option"><input type="radio" name="q1" value="C"><span class="option-body"><span class="option-key">C</span> Tento resolver sozinho o mais rápido possível.</span></label>
+                            <label class="option"><input type="radio" name="q1" value="D"><span class="option-body"><span class="option-key">D</span> Foco em comunicar o problema aos gestores.</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="behavior-question" data-question="2" hidden>
+                        <legend>Como você lida com prazos apertados?</legend>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q2" value="A"><span class="option-body"><span class="option-key">A</span> Priorizo as tarefas mais importantes.</span></label>
+                            <label class="option"><input type="radio" name="q2" value="B"><span class="option-body"><span class="option-key">B</span> Trabalho horas extras se necessário.</span></label>
+                            <label class="option"><input type="radio" name="q2" value="C"><span class="option-body"><span class="option-key">C</span> Negocio o prazo com o cliente/chefe.</span></label>
+                            <label class="option"><input type="radio" name="q2" value="D"><span class="option-body"><span class="option-key">D</span> Delego partes do trabalho para a equipe.</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="behavior-question" data-question="3" hidden>
+                        <legend>Qual ambiente de trabalho você prefere?</legend>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q3" value="A"><span class="option-body"><span class="option-key">A</span> Dinâmico e com muitas mudanças.</span></label>
+                            <label class="option"><input type="radio" name="q3" value="B"><span class="option-body"><span class="option-key">B</span> Organizado e com processos claros.</span></label>
+                            <label class="option"><input type="radio" name="q3" value="C"><span class="option-body"><span class="option-key">C</span> Colaborativo e com muito trabalho em equipe.</span></label>
+                            <label class="option"><input type="radio" name="q3" value="D"><span class="option-body"><span class="option-key">D</span> Autônomo, onde posso trabalhar sozinho.</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="behavior-question" data-question="4" hidden>
+                        <legend>Como você recebe feedbacks construtivos?</legend>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q4" value="A"><span class="option-body"><span class="option-key">A</span> Agradeço e busco melhorar imediatamente.</span></label>
+                            <label class="option"><input type="radio" name="q4" value="B"><span class="option-body"><span class="option-key">B</span> Peço exemplos práticos para entender melhor.</span></label>
+                            <label class="option"><input type="radio" name="q4" value="C"><span class="option-body"><span class="option-key">C</span> Reflito por um tempo antes de responder.</span></label>
+                            <label class="option"><input type="radio" name="q4" value="D"><span class="option-body"><span class="option-key">D</span> Defendo meu ponto de vista se discordar.</span></label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" disabled>← Voltar</button>
+                        <div style="display:flex; align-items:center; gap:16px;">
+                            <span class="key-hint">Dica: Seja sincero(a)</span>
+                            <button type="button" class="btn-next" id="next-behavior-question">Continuar →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETAPA 2 -->
+                <div class="form-step" id="step2" hidden>
+                    <h2>Escolaridade e Experiência</h2>
+                    <p class="step-description">Conte-nos um pouco sobre sua formação e trajetória.</p>
+                    <div class="form-group">
+                        <label class="field-label">Qual seu nível de escolaridade?</label>
+                        <div class="radio-group">
+                            <label class="radio-card"><input type="radio" name="escolaridade" value="medio"><span class="radio-content"><span>Ensino Médio</span></span></label>
+                            <label class="radio-card"><input type="radio" name="escolaridade" value="tecnico"><span class="radio-content"><span>Ensino Técnico</span></span></label>
+                            <label class="radio-card"><input type="radio" name="escolaridade" value="superior"><span class="radio-content"><span>Ensino Superior</span></span></label>
+                            <label class="radio-card"><input type="radio" name="escolaridade" value="pos"><span class="radio-content"><span>Pós-graduação</span></span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="experiencia">Anos de experiência na área <span class="optional">(opcional)</span></label>
+                        <input type="text" id="experiencia" name="experiencia" placeholder="Ex: 2 anos, Estágio, Sem experiência">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep(1)">← Voltar</button>
+                        <button type="button" class="btn-next" onclick="nextStep(3)">Continuar →</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 3 -->
+                <div class="form-step" id="step3" hidden>
+                    <h2>Habilidades Técnicas</h2>
+                    <p class="step-description">Selecione as ferramentas e competências que você domina.</p>
+                    <div class="form-group">
+                        <label class="field-label">Principais competências <span class="pick-count">Escolha até 5</span></label>
+                        <div class="pill-group">
+                            <label class="pill"><input type="checkbox" name="skills" value="comunicacao"><span class="pill-body">Comunicação</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="lideranca"><span class="pill-body">Liderança</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="ingles"><span class="pill-body">Inglês</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="excel"><span class="pill-body">Excel Avançado</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="python"><span class="pill-body">Python</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="design"><span class="pill-body">Design Gráfico</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="vendas"><span class="pill-body">Técnicas de Vendas</span></label>
+                            <label class="pill"><input type="checkbox" name="skills" value="gestao"><span class="pill-body">Gestão de Projetos</span></label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep(2)">← Voltar</button>
+                        <button type="button" class="btn-next" onclick="nextStep(4)">Continuar →</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 4 -->
+                <div class="form-step" id="step4" hidden>
+                    <h2>Revisão e Consentimento</h2>
+                    <p class="step-description">Confira suas respostas e autorize o uso dos dados para matching.</p>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="consentimento" required>
+                            <span>Confirmo que as informações são verdadeiras e autorizo a plataforma a utilizar meus dados para recomendar vagas compatíveis com meu perfil. *</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep(3)">← Voltar</button>
+                        <button type="submit" class="btn-submit">Finalizar Avaliação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== RESULTADOS ========== -->
+    <section class="results-section" id="resultsSection" hidden>
+        <div class="results-container">
+            <div class="results-header">
+                <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg></div>
+                <div>
+                    <h2>Avaliação concluída com sucesso!</h2>
+                    <p>Seu perfil foi atualizado. Veja suas recomendações abaixo.</p>
+                </div>
+            </div>
+
+            <div class="match-score">
+                <div class="score-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3" />
+                        <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3" />
+                    </svg>
+                    <div class="score-text"><span class="score-number">85%</span><span class="score-label">Match Geral</span></div>
+                </div>
+                <div class="score-info">
+                    <h3>Perfil: Analítico e Colaborativo</h3>
+                    <p>Com base nas suas respostas, você se destaca em ambientes que exigem resolução de problemas em equipe e organização.</p>
+                </div>
+            </div>
+
+            <div class="recommended-vacancies">
+                <h3>🎯 Vagas recomendadas para você</h3>
+                <div class="vacancy-cards">
+                    <div class="vacancy-card">
+                        <div class="vacancy-header"><h4>Analista de Dados Júnior</h4><span class="match-badge">92% Match</span></div>
+                        <div class="vacancy-company">Tech Solutions</div>
+                        <p class="vacancy-desc">Análise de dados e criação de relatórios para tomada de decisão.</p>
+                        <a asp-controller="Vagas" asp-action="Detalhes" class="btn-vacancy">Ver detalhes</a>
+                    </div>
+                    <div class="vacancy-card">
+                        <div class="vacancy-header"><h4>Assistente Administrativo</h4><span class="match-badge">88% Match</span></div>
+                        <div class="vacancy-company">Empresa XYZ</div>
+                        <p class="vacancy-desc">Suporte à gestão, organização de documentos e atendimento.</p>
+                        <a asp-controller="Vagas" asp-action="Detalhes" class="btn-vacancy">Ver detalhes</a>
+                    </div>
+                    <div class="vacancy-card">
+                        <div class="vacancy-header"><h4>Estágio em Gestão</h4><span class="match-badge">85% Match</span></div>
+                        <div class="vacancy-company">Grupo Inovação</div>
+                        <p class="vacancy-desc">Apoio em projetos de melhoria de processos internos.</p>
+                        <a asp-controller="Vagas" asp-action="Detalhes" class="btn-vacancy">Ver detalhes</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <a asp-controller="Candidato" asp-action="Vagas" class="btn-primary-large">Explorar todas as vagas</a>
+                <a asp-controller="Usuario" asp-action="Perfil" class="btn-secondary-large">Editar meu perfil</a>
+            </div>
+        </div>
+    </section>
+
+   
+</div>
+
+@section Scripts {
+    <script src="~/js/script-avaliacao.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Minhas Vagas";
+    Layout = "_Layout"; // Mantém o design de coluna única sem a navbar global
+}
+
+    @section Styles{
+    <link rel="stylesheet" href="~/css/style-vagas-gerente.css" asp-append-version="true" />
+    }
+
+    <div class="vg">
+
+        <!-- ================= HERO ================= -->
+        <header class="vg-hero">
+            <svg class="vg-mark" viewBox="0 0 400 400" aria-hidden="true">
+                <rect x="80" y="80" width="240" height="240" rx="30" fill="none" stroke="currentColor" stroke-width="16" />
+                <path d="M140 200 L180 240 L260 160" stroke="currentColor" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div class="vg-intro">
+                <span class="vg-eyebrow">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20 6h-4V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM10 4h4v2h-4V4z" />
+                    </svg>
+                    Gerenciamento
+                </span>
+
+                <h1>Suas vagas,<br>sob seu controle.</h1>
+
+                <p>Visualize, edite e acompanhe todas as oportunidades publicadas. Veja quantos candidatos chegaram e onde você precisa agir.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="vg-stats">
+                <div class="vg-stat">
+                    <strong id="stat-total">0</strong>
+                    <span>Total de vagas</span>
+                </div>
+                <div class="vg-stat">
+                    <strong id="stat-ativas">0</strong>
+                    <span>Vagas ativas</span>
+                </div>
+                <div class="vg-stat">
+                    <strong id="stat-candidatos">0</strong>
+                    <span>Candidaturas</span>
+                </div>
+                <div class="vg-stat">
+                    <strong id="stat-rascunhos">0</strong>
+                    <span>Rascunhos</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= MAIN ================= -->
+        <main class="vg-main">
+
+            <header class="vg-panel-head">
+                <div>
+                    <span class="vg-kicker">Oportunidades</span>
+                    <h2 id="vacancies-title">Todas as vagas</h2>
+                </div>
+                <a asp-controller="Gerente" asp-action="CriarVaga" class="vg-cta">
+                    Criar nova vaga
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </a>
+            </header>
+
+            <!-- Filtros -->
+            <div class="vg-filters">
+                <div class="vg-filter-tabs">
+                    <button class="filter-tab active" data-filter="todas">Todas</button>
+                    <button class="filter-tab" data-filter="ativa">Ativas</button>
+                    <button class="filter-tab" data-filter="pausada">Pausadas</button>
+                    <button class="filter-tab" data-filter="rascunho">Rascunhos</button>
+                    <button class="filter-tab" data-filter="preenchida">Preenchidas</button>
+                </div>
+
+                <div class="vg-filter-actions">
+                    <div class="vg-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M21 21l-4.3-4.3" />
+                        </svg>
+                        <input type="search" id="search-input" placeholder="Buscar vaga...">
+                    </div>
+
+                    <div class="vg-sort">
+                        <label for="sort-select">Ordenar:</label>
+                        <select id="sort-select">
+                            <option value="recent">Mais recentes</option>
+                            <option value="oldest">Mais antigas</option>
+                            <option value="candidates">Mais candidaturas</option>
+                            <option value="title">Título (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de vagas -->
+            <div class="vg-grid" id="vacancies-grid"></div>
+
+            <!-- Estado vazio -->
+            <div class="vg-empty" id="empty-state" hidden>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <rect x="20" y="25" width="60" height="50" rx="6" fill="none" stroke="currentColor" stroke-width="3" />
+                    <path d="M35 45h30M35 55h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="75" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="3" />
+                    <path d="M82 37l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <h3 id="empty-title">Nenhuma vaga encontrada</h3>
+                <p id="empty-text">Crie sua primeira vaga para começar a receber candidatos.</p>
+                <a asp-controller="Gerente" asp-action="CriarVaga" class="vg-empty-cta">
+                    Criar nova vaga
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </a>
+            </div>
+
+            <footer class="vg-panel-foot">
+                <p>As vagas ficam salvas neste navegador. <a asp-controller="Gerente" asp-action="Ajuda">Precisa de ajuda?</a></p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ================= MODAL DE DETALHES ================= -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Fechar">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL DE CONFIRMAÇÃO ================= -->
+    <div class="modal-overlay" id="confirm-overlay">
+        <div class="confirm-modal">
+            <div class="confirm-icon">⚠️</div>
+            <h3 id="confirm-title">Confirmar ação</h3>
+            <p id="confirm-message">Tem certeza que deseja realizar esta ação?</p>
+            <div class="confirm-actions">
+                <button class="btn-cancel" id="btn-cancel">Cancelar</button>
+                <button class="btn-confirm" id="btn-confirm">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+   
+
+    @section Scripts{
+    <script src="~/js/script-vagas-gerente.js" asp-append-version="true"></script>
+    }

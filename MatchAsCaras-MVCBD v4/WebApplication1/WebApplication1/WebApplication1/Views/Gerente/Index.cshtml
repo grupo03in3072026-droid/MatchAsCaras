@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Painel do Gerente";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/style-gerente-index.css" asp-append-version="true" />
+}
+
+<main class="pg-main">
+
+    <!-- ABERTURA -->
+    <section class="pg-hero" aria-labelledby="titulo">
+        <div class="pg-hero-top">
+            <div>
+                <p class="pg-date" id="data-hoje"></p>
+                <h1 id="titulo"><span id="saudacao">Olá</span>, Gerente de RH. Hoje tem <em>3 entrevistas</em> na agenda.</h1>
+            </div>
+            <div class="pg-hero-actions">
+                <a class="pg-btn pg-btn-main" asp-controller="Gerente" asp-action="CriarVaga">
+                    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" /></svg>
+                    Publicar vaga
+                </a>
+                <a class="pg-btn pg-btn-ghost" asp-controller="Gerente" asp-action="Candidatos">Ver candidatos</a>
+            </div>
+        </div>
+
+        <!-- Funil de contratação -->
+        <div class="pg-funnel" role="group" aria-label="Funil de contratação">
+            <div class="pg-stage">
+                <span class="pg-stage-label">Candidaturas recebidas</span>
+                <span class="pg-stage-num" id="stat-candidatos">247</span>
+                <span class="pg-stage-note">em <strong id="stat-vagas-ativas">12</strong> vagas ativas</span>
+                <div class="pg-bar"><span style="--w:100%"></span></div>
+            </div>
+            <div class="pg-stage">
+                <span class="pg-stage-label">Em triagem</span>
+                <span class="pg-stage-num">96</span>
+                <span class="pg-stage-note">39% das candidaturas</span>
+                <div class="pg-bar"><span style="--w:39%"></span></div>
+            </div>
+            <div class="pg-stage">
+                <span class="pg-stage-label">Entrevistas agendadas</span>
+                <span class="pg-stage-num" id="stat-entrevistas">18</span>
+                <span class="pg-stage-note">19% da triagem</span>
+                <div class="pg-bar"><span style="--w:12%"></span></div>
+            </div>
+            <div class="pg-stage">
+                <span class="pg-stage-label">Vagas preenchidas</span>
+                <span class="pg-stage-num" id="stat-contratados">5</span>
+                <span class="pg-stage-note">28% das entrevistas</span>
+                <div class="pg-bar"><span style="--w:6%"></span></div>
+            </div>
+            <p class="pg-funnel-foot">
+                <span><strong>14 candidatos novos</strong> aguardam triagem</span>
+                <span><strong>2 vagas</strong> sem candidatos há 7 dias</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- AGENDA + VAGAS -->
+    <div class="pg-split">
+        <section class="pg-section" aria-labelledby="h-agenda">
+            <div class="pg-section-head"><h2 id="h-agenda">Agenda de hoje</h2></div>
+            <ol class="pg-agenda">
+                <li class="is-next"><time>10:00</time><div><strong>Carlos Santos</strong><span>Marketing Digital, videochamada</span></div></li>
+                <li><time>14:00</time><div><strong>Ana Silva</strong><span>Front-End Pleno, conversa técnica</span></div></li>
+                <li><time>16:30</time><div><strong>Mariana Costa</strong><span>Designer UX/UI, presencial</span></div></li>
+            </ol>
+        </section>
+
+        <section class="pg-section" aria-labelledby="h-vagas">
+            <div class="pg-section-head">
+                <h2 id="h-vagas">Vagas publicadas</h2>
+                <a asp-controller="Gerente" asp-action="Vagas" class="pg-link">Ver todas</a>
+            </div>
+            <div class="vagas-grid" id="vagas-grid">
+                <!-- Preenchido via script-gerente.js -->
+            </div>
+        </section>
+    </div>
+
+    <!-- CANDIDATOS -->
+    <section class="pg-section" aria-labelledby="h-cand">
+        <div class="pg-section-head">
+            <h2 id="h-cand">Candidatos recentes</h2>
+            <a asp-controller="Gerente" asp-action="Candidatos" class="pg-link">Ver todos</a>
+        </div>
+        <div class="candidatos-list" id="candidatos-list">
+            <!-- Preenchido via script-gerente.js -->
+        </div>
+    </section>
+
+    <!-- ATALHOS -->
+    <nav class="pg-shortcuts" aria-label="Atalhos">
+        <a asp-controller="Gerente" asp-action="CriarVaga"><strong>Publicar vaga</strong><span>Abra uma nova oportunidade</span></a>
+        <a asp-controller="Gerente" asp-action="Candidatos"><strong>Revisar candidatos</strong><span>Compare perfis por match</span></a>
+        <a asp-controller="Gerente" asp-action="Chat"><strong>Agendar entrevista</strong><span>Combine horário pelo chat</span></a>
+    </nav>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/script-painel-gerente.js" asp-append-version="true"></script>
+}

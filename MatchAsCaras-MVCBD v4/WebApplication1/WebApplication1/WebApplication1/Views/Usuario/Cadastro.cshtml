@@ -1,0 +1,217 @@
+﻿@{
+    ViewData["Title"] = "Cadastro";
+    Layout = null; // Mantém o design de tela dividida sem a navbar global
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | ConectaVagas</title>
+
+    <!-- 1. Tema -->
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+
+    <!-- 2. CSS Global (CONTÉM O MENU FLUTUANTE E RESETS) -->
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+
+    <!-- 3. CSS Específico da Página -->
+    <link rel="stylesheet" href="~/css/style-cadastro.css" asp-append-version="true" />
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="ac" data-role="candidate">
+
+        <!-- ========== PALCO (ESQUERDA) ========== -->
+        <aside class="ac-stage">
+            <svg class="ac-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="170" cy="170" r="120" fill="none" stroke="currentColor" stroke-width="18" />
+                <line x1="255" y1="255" x2="360" y2="360" stroke="currentColor" stroke-width="24" stroke-linecap="round" />
+                <circle cx="170" cy="170" r="60" fill="none" stroke="currentColor" stroke-width="8" opacity="0.5" />
+            </svg>
+
+            <div class="ac-top">
+                <a asp-controller="Home" asp-action="Index" class="ac-logo">
+                    <svg class="ac-logo-mark" viewBox="0 0 54 54" aria-hidden="true">
+                        <rect x="3" y="3" width="48" height="48" rx="12" fill="currentColor" opacity="0.15" />
+                        <path d="M15 27 L23 35 L39 19" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="ac-wordmark">
+                        MatchAsCaras
+                        <span class="ac-sub">Cadastro de candidato</span>
+                    </span>
+                </a>
+                <div class="ac-tools">
+                    <a asp-controller="Home" asp-action="Index" class="ac-home">Início</a>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema"></button>
+                </div>
+            </div>
+
+            <div class="ac-message">
+                <h1 data-for="candidate">Comece pelo<br>seu perfil.</h1>
+                <p data-for="candidate">Preencha seus dados uma vez. Depois, responda ao questionário comportamental e receba recomendações mais coerentes com seus objetivos.</p>
+            </div>
+
+            <div class="ac-switch" role="tablist" aria-label="Tipo de cadastro">
+                <a asp-controller="Usuario" asp-action="Cadastro" asp-route-tipo="candidato" role="tab" aria-current="page" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    Sou candidato
+                </a>
+                <a asp-controller="Usuario" asp-action="CadastroEmpresa" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
+                    </svg>
+                    Sou empresa
+                </a>
+            </div>
+        </aside>
+
+        <!-- ========== PAINEL (DIREITA) ========== -->
+        <main class="ac-panel ac-panel--form">
+            <!-- O form usa data-register para o JS saber qual lógica aplicar -->
+            <form data-register="candidate" asp-controller="Usuario" asp-action="Cadastro" method="post" novalidate>
+
+                <header class="ac-form-head">
+                    <h2>Crie seu perfil de candidato</h2>
+                    <p>Seus dados ficam salvos neste aparelho. Você pode editar depois.</p>
+                </header>
+
+                <div class="ac-group">Sobre você</div>
+
+                <div class="ac-grid">
+                    <div class="ac-field full">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" name="nome" data-rule="nome" autocomplete="name" placeholder="Ex: Ana Silva Santos" required>
+                        <small class="ac-error" id="nome-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field full">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" data-rule="email" autocomplete="email" placeholder="seu.email@exemplo.com" required>
+                        <small class="ac-error" id="email-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="nascimento">Data de nascimento</label>
+                        <input type="date" id="nascimento" name="nascimento" data-rule="nascimento" required>
+                        <small class="ac-error" id="nascimento-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" data-rule="telefone" data-mask="phone" autocomplete="tel" placeholder="(21) 99999-9999" required>
+                        <small class="ac-error" id="telefone-error" hidden></small>
+                    </div>
+                </div>
+
+                <div class="ac-group">Região</div>
+                <p class="ac-region-hint">Onde você mora? Isso ajuda a encontrar vagas perto de você.</p>
+
+                <div class="ac-grid ac-grid-2">
+                    <div class="ac-field">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro" data-rule="required" data-msg="Informe seu bairro." autocomplete="address-level2" placeholder="Ex: Tijuca, Copacabana, Centro..." required>
+                        <small class="ac-error" id="bairro-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade" data-rule="required" data-msg="Informe sua cidade." autocomplete="address-level2" placeholder="Ex: Rio de Janeiro" required>
+                        <small class="ac-error" id="cidade-error" hidden></small>
+                    </div>
+                </div>
+
+                <div class="ac-group">Acesso</div>
+
+                <div class="ac-grid">
+                    <div class="ac-field">
+                        <label for="senha">Senha</label>
+                        <div class="ac-pass">
+                            <input type="password" id="senha" name="senha" data-rule="senha" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+                            <button type="button" data-toggle-pass="senha" data-label="senha" aria-pressed="false">Mostrar</button>
+                        </div>
+                        <small class="ac-hint">Mínimo de 8 caracteres.</small>
+                        <small class="ac-error" id="senha-error" hidden></small>
+                    </div>
+
+                    <div class="ac-field">
+                        <label for="confirmar">Confirmar senha</label>
+                        <div class="ac-pass">
+                            <input type="password" id="confirmar" name="confirmar" data-rule="confirmar" autocomplete="new-password" placeholder="Digite a senha novamente" required>
+                            <button type="button" data-toggle-pass="confirmar" data-label="senha" aria-pressed="false">Mostrar</button>
+                        </div>
+                        <small class="ac-error" id="confirmar-error" hidden></small>
+                    </div>
+                </div>
+
+                <p class="ac-status" id="ac-status" aria-live="polite"></p>
+
+                <button type="submit" class="ac-submit">
+                    Criar perfil e fazer a avaliação
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <p class="ac-signin">
+                    Já tem conta? <a asp-controller="Usuario" asp-action="Login" asp-route-tipo="candidato">Entrar</a>
+                </p>
+            </form>
+        </main>
+    </div>
+
+    <!-- ================= MENU FLUTUANTE ================= -->
+    <button class="footer-menu-toggle" id="footerMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+    <div class="footer-menu-overlay" id="menuOverlay"></div>
+    <nav class="footer-vertical-menu" id="footerMenu" aria-label="Menu principal">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button class="menu-close" id="menuCloseBtn" aria-label="Fechar menu">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg>
+            </button>
+        </div>
+        <div class="menu-section">
+            <h4>Navegação</h4>
+            <ul>
+                <li><a asp-controller="Candidato" asp-action="Chat">Conversas com empresas</a></li>
+                <li><a asp-controller="Home" asp-action="Index">Página Principal</a></li>
+                <li><a asp-controller="Usuario" asp-action="Historico">Histórico</a></li>
+                <li><a asp-controller="Usuario" asp-action="Perfil">Minha Conta</a></li>
+            </ul>
+        </div>
+        <div class="menu-section">
+            <h4>Procura vagas?</h4>
+            <ul>
+                <li><a asp-controller="Candidato" asp-action="Vagas">Buscar vagas</a></li>
+            </ul>
+        </div>
+        <div class="menu-section">
+            <h4>Dúvidas?</h4>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Ajuda">Central de ajuda</a></li>
+                <li><a asp-controller="Home" asp-action="Sobre">Sobre o projeto</a></li>
+            </ul>
+        </div>
+        <div class="menu-footer">
+            <p>Conectando talentos às melhores oportunidades.</p>
+            <p class="copyright">© 2026 ConectaVagas</p>
+        </div>
+    </nav>
+
+    <!-- Scripts carregados diretamente (pois Layout = null) -->
+    <script src="~/js/global.js" asp-append-version="true"></script>
+    <script src="~/js/script-cadastro.js" asp-append-version="true"></script>
+
+</body>
+</html>

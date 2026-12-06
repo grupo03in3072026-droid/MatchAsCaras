@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Match de verdade";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style-landing.css" asp-append-version="true" />
+}
+
+<section class="lp-hero">
+    <div class="lp-container">
+        <h1 class="lp-title">Conectamos talentos e empresas pelo <span>match de verdade</span></h1>
+        <p class="lp-subtitle">Avaliamos as soft skills dos candidatos e o perfil das empresas para criar conexões que funcionam.</p>
+        <div class="lp-actions">
+            <a asp-controller="Usuario" asp-action="Cadastro" class="lp-btn lp-btn-primary">Sou candidato</a>
+            <a asp-controller="Usuario" asp-action="CadastroEmpresa" class="lp-btn lp-btn-outline">Sou empresa</a>
+        </div>
+        <div class="lp-stats">
+            <div><strong class="counter" data-target="2500" data-suffix="+">2.500+</strong><span>Candidatos avaliados</span></div>
+            <div><strong class="counter" data-target="450" data-suffix="+">450+</strong><span>Vagas preenchidas</span></div>
+            <div><strong class="counter" data-target="98" data-suffix="%">98%</strong><span>Retenção após o match</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-section" aria-labelledby="como-titulo">
+    <div class="lp-container">
+        <header class="lp-head">
+            <h2 id="como-titulo">Como a plataforma funciona</h2>
+            <p>Quatro telas, do primeiro teste à contratação.</p>
+        </header>
+
+        <div class="lp-rows">
+
+            <article class="lp-row" data-reveal>
+                <div class="lp-copy">
+                    <span class="lp-who">Candidatos</span>
+                    <h3>Mostre como você trabalha</h3>
+                    <p>Responda perguntas sobre situações do dia a dia. Em vez de depender só do currículo, a plataforma monta o seu perfil de soft skills.</p>
+                </div>
+                <div class="lp-shot" aria-hidden="true">
+                    <div class="lp-win">
+                        <p class="lp-q">Quando o prazo aperta, o que você faz primeiro?</p>
+                        <span class="lp-opt">Divido as tarefas com o time</span>
+                        <span class="lp-opt is-on">Priorizo o que bloqueia os outros</span>
+                        <span class="lp-opt">Peço mais prazo</span>
+                        <span class="lp-track"><b style="width:60%"></b></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lp-row" data-reveal>
+                <div class="lp-copy">
+                    <span class="lp-who">Candidatos</span>
+                    <h3>Receba vagas que combinam</h3>
+                    <p>Cada vaga mostra o quanto ela encaixa no seu perfil. Chega de enviar currículo para o vazio.</p>
+                </div>
+                <div class="lp-shot" aria-hidden="true">
+                    <div class="lp-win">
+                        <div class="lp-item"><div><strong>Atendimento ao cliente</strong><span>Loja Aurora · Remoto</span></div><b class="lp-pct">94%</b></div>
+                        <div class="lp-item"><div><strong>Analista de suporte</strong><span>Tech Solutions · Híbrido</span></div><b class="lp-pct">88%</b></div>
+                        <div class="lp-item"><div><strong>Assistente administrativo</strong><span>Grupo Vale · Presencial</span></div><b class="lp-pct">81%</b></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lp-row" data-reveal>
+                <div class="lp-copy">
+                    <span class="lp-who">Candidatos e empresas</span>
+                    <h3>Converse direto na plataforma</h3>
+                    <p>O chat fica ligado à vaga. Sem e-mails perdidos e com respostas mais rápidas.</p>
+                </div>
+                <div class="lp-shot" aria-hidden="true">
+                    <div class="lp-win">
+                        <p class="lp-msg">Oi, Marina! Podemos conversar amanhã?</p>
+                        <p class="lp-msg lp-msg--me">Claro! Qualquer horário depois das 14h.</p>
+                        <p class="lp-msg">Combinado, às 15h.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="lp-row" data-reveal>
+                <div class="lp-copy">
+                    <span class="lp-who">Empresas</span>
+                    <h3>Triagem pelo que importa</h3>
+                    <p>Publique a vaga, escolha as soft skills que ela pede e veja os candidatos ordenados por encaixe.</p>
+                </div>
+                <div class="lp-shot" aria-hidden="true">
+                    <div class="lp-win">
+                        <div class="lp-rank"><span>Marina S.</span><i><b style="width:91%"></b></i><em>91%</em></div>
+                        <div class="lp-rank"><span>Rafael T.</span><i><b style="width:86%"></b></i><em>86%</em></div>
+                        <div class="lp-rank"><span>Julia M.</span><i><b style="width:79%"></b></i><em>79%</em></div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="lp-cta">
+    <div class="lp-container">
+        <div class="lp-cta-box" data-reveal>
+            <h2>Pronto para o próximo passo?</h2>
+            <p>Crie sua conta em minutos.</p>
+            <div class="lp-actions">
+                <a asp-controller="Usuario" asp-action="Cadastro" class="lp-btn lp-btn-light">Sou candidato</a>
+                <a asp-controller="Usuario" asp-action="CadastroEmpresa" class="lp-btn lp-btn-ghost">Sou empresa</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/script-landing.js" asp-append-version="true"></script>
+}

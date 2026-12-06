@@ -1,0 +1,271 @@
+﻿@{
+    ViewData["Title"] = "Meu Painel";
+    Layout = "_Layout";
+
+    // TODO: substituir pelos dados reais (ViewBag/Model) quando o backend estiver pronto
+    var nome = (ViewBag.NomeCandidato as string) ?? "Candidato";
+    var progressoPerfil = 75;
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style-home.css" asp-append-version="true" />
+}
+
+<div class="cd">
+
+    <!-- ================= HERO: BOAS-VINDAS + PROGRESSO ================= -->
+    <header class="cd-hero">
+        <svg class="cd-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="150" cy="200" r="100" fill="none" stroke="currentColor" stroke-width="16" />
+            <circle cx="250" cy="200" r="100" fill="none" stroke="currentColor" stroke-width="16" />
+            <path d="M170 200 L195 225 L235 175" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div class="cd-hero-inner">
+            <div>
+                <h1>Olá, @nome! 👋</h1>
+                <p class="cd-hero-sub">
+                    Seu perfil está <strong><span id="progress-text">@progressoPerfil</span>%</strong> completo.
+                    Quanto mais completo, melhores os matches.
+                </p>
+            </div>
+
+            <div class="cd-progress">
+                <div class="cd-progress-track"
+                     role="progressbar"
+                     aria-label="Completude do perfil"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="@progressoPerfil"
+                     id="progress-bar"
+                     data-value="@progressoPerfil">
+                    <div class="cd-progress-fill" id="progress-fill" style="--value:@(progressoPerfil)%"></div>
+                </div>
+            </div>
+
+            <div class="cd-hero-actions">
+                <a class="cd-btn cd-btn-primary" asp-controller="Candidato" asp-action="Avaliacao">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                    Completar Perfil
+                </a>
+                <a class="cd-btn cd-btn-ghost" asp-controller="Vagas" asp-action="Index">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+                    Buscar Vagas
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= ESTATÍSTICAS ================= -->
+    <section class="cd-stats" aria-label="Resumo da sua atividade">
+        <div class="cd-stat cd-tone-success">
+            <span class="cd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+            </span>
+            <div><strong id="stat-candidaturas">12</strong><span>Candidaturas enviadas</span></div>
+        </div>
+        <div class="cd-stat cd-tone-alert">
+            <span class="cd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+            </span>
+            <div><strong id="stat-visualizacoes">48</strong><span>Visualizações do perfil</span></div>
+        </div>
+        <div class="cd-stat cd-tone-success">
+            <span class="cd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="M7 15l4-4 3 3 5-6" /></svg>
+            </span>
+            <div><strong id="stat-match">84%</strong><span>Match médio com vagas</span></div>
+        </div>
+        <div class="cd-stat cd-tone-info">
+            <span class="cd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            </span>
+            <div><strong id="stat-entrevistas">3</strong><span>Entrevistas agendadas</span></div>
+        </div>
+    </section>
+
+    <!-- ================= GRID PRINCIPAL ================= -->
+    <main class="cd-main">
+
+        <!-- ===== COLUNA ESQUERDA ===== -->
+        <div class="cd-col">
+
+            <!-- A. Notificações (prioridade alta) -->
+            <section class="cd-card cd-notifs" id="notifs" aria-labelledby="h-notifs" data-api-url="" data-read-url="">
+                <div class="cd-card-head">
+                    <h2 id="h-notifs">
+                        🔔 Notificações Recentes
+                        <span class="cd-count" id="notif-count" aria-label="não lidas">3</span>
+                    </h2>
+                    <button type="button" class="cd-link" id="notif-mark-all">Marcar todas como lidas</button>
+                </div>
+
+                @*
+                    FUTURO: trocar o HTML estático abaixo por dados do Model:
+
+                    @foreach (var n in Model.Notificacoes)
+                    {
+                        <li class="cd-notif @(n.Lida ? "" : "is-unread") cd-tone-@n.Tipo" data-id="@n.Id" data-type="@n.Tipo">
+                            ... mesmo markup dos itens abaixo ...
+                        </li>
+                    }
+
+                    Ou preencher via API: informe a URL em data-api-url (GET, JSON no formato
+                    [{ id, tipo: "success|message|alert", empresa, texto, tempo, lida }])
+                    e a URL de leitura em data-read-url. O JS já faz a renderização.
+                *@
+                <ul class="cd-notif-list" id="notif-list">
+                    <li class="cd-notif is-unread cd-tone-success" data-id="1" data-type="success">
+                        <span class="cd-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                        </span>
+                        <div class="cd-notif-body">
+                            <p><strong>Tech Solutions</strong> visualizou seu perfil</p>
+                            <span class="cd-notif-time">Há 2 horas</span>
+                        </div>
+                        <button type="button" class="cd-notif-close" aria-label="Marcar como lida: Tech Solutions visualizou seu perfil">×</button>
+                    </li>
+                    <li class="cd-notif is-unread cd-tone-message" data-id="2" data-type="message">
+                        <span class="cd-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                        </span>
+                        <div class="cd-notif-body">
+                            <p>Você tem uma nova mensagem de <strong>DataCorp Brasil</strong></p>
+                            <span class="cd-notif-time">Há 5 horas</span>
+                        </div>
+                        <button type="button" class="cd-notif-close" aria-label="Marcar como lida: nova mensagem de DataCorp Brasil">×</button>
+                    </li>
+                    <li class="cd-notif is-unread cd-tone-alert" data-id="3" data-type="alert">
+                        <span class="cd-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9v4M12 17h.01" /></svg>
+                        </span>
+                        <div class="cd-notif-body">
+                            <p>Sua candidatura para <strong>UX/UI Designer</strong> foi atualizada para "Em análise"</p>
+                            <span class="cd-notif-time">Ontem</span>
+                        </div>
+                        <button type="button" class="cd-notif-close" aria-label="Marcar como lida: candidatura para UX/UI Designer atualizada">×</button>
+                    </li>
+                    <li class="cd-notif cd-tone-success" data-id="4" data-type="success">
+                        <span class="cd-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                        </span>
+                        <div class="cd-notif-body">
+                            <p>Cadastro concluído no <strong>MatchAsCaras</strong></p>
+                            <span class="cd-notif-time">Há 3 dias</span>
+                        </div>
+                        <button type="button" class="cd-notif-close" aria-label="Remover notificação: cadastro concluído">×</button>
+                    </li>
+                </ul>
+                <p class="cd-empty" id="notif-empty" role="status" hidden>Nenhuma notificação nova. 🎉</p>
+            </section>
+
+            <!-- B. Vagas com alto match -->
+            <section class="cd-card" aria-labelledby="h-vagas">
+                <div class="cd-card-head">
+                    <h2 id="h-vagas">🎯 Vagas com Alto Match</h2>
+                    <a class="cd-link" asp-controller="Vagas" asp-action="Index">Ver todas</a>
+                </div>
+                <ul class="cd-vagas">
+                    <li class="cd-vaga">
+                        <div class="cd-vaga-info">
+                            <h3>Desenvolvedor Front-End Pleno</h3>
+                            <span class="cd-vaga-empresa">Tech Solutions</span>
+                            <span class="cd-vaga-local">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                São Paulo - SP (Híbrido)
+                            </span>
+                        </div>
+                        <span class="cd-match" aria-label="92% de match">92%</span>
+                        <a class="cd-btn cd-btn-sm" asp-controller="Vagas" asp-action="Index">Ver</a>
+                    </li>
+                    <li class="cd-vaga">
+                        <div class="cd-vaga-info">
+                            <h3>UX/UI Designer</h3>
+                            <span class="cd-vaga-empresa">DataCorp Brasil</span>
+                            <span class="cd-vaga-local">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                Remoto
+                            </span>
+                        </div>
+                        <span class="cd-match" aria-label="88% de match">88%</span>
+                        <a class="cd-btn cd-btn-sm" asp-controller="Vagas" asp-action="Index">Ver</a>
+                    </li>
+                    <li class="cd-vaga">
+                        <div class="cd-vaga-info">
+                            <h3>Analista de Marketing Digital</h3>
+                            <span class="cd-vaga-empresa">Inova Marketing</span>
+                            <span class="cd-vaga-local">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                                Rio de Janeiro - RJ
+                            </span>
+                        </div>
+                        <span class="cd-match" aria-label="85% de match">85%</span>
+                        <a class="cd-btn cd-btn-sm" asp-controller="Vagas" asp-action="Index">Ver</a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- ===== COLUNA DIREITA ===== -->
+        <aside class="cd-col">
+
+            <!-- C. Próximos passos -->
+            <section class="cd-card" aria-labelledby="h-steps">
+                <div class="cd-card-head"><h2 id="h-steps">📌 Próximos Passos</h2></div>
+                <ul class="cd-steps">
+                    <li class="cd-step">
+                        <span class="cd-check" aria-hidden="true"></span>
+                        <div>
+                            <strong>Finalizar Avaliação Comportamental</strong>
+                            <p>Libere matches baseados no seu perfil.</p>
+                            <a asp-controller="Candidato" asp-action="Avaliacao">Fazer →</a>
+                        </div>
+                    </li>
+                    <li class="cd-step">
+                        <span class="cd-check" aria-hidden="true"></span>
+                        <div>
+                            <strong>Adicionar Portfólio</strong>
+                            <p>Mostre seus melhores trabalhos às empresas.</p>
+                            <a asp-controller="Candidato" asp-action="Perfil">Fazer →</a>
+                        </div>
+                    </li>
+                    <li class="cd-step is-done">
+                        <span class="cd-check" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                        </span>
+                        <div>
+                            <strong>Preencher dados básicos</strong>
+                            <p>Concluído.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- D. Ações rápidas -->
+            <section class="cd-card" aria-labelledby="h-quick">
+                <div class="cd-card-head"><h2 id="h-quick">⚡ Ações Rápidas</h2></div>
+                <nav class="cd-quick" aria-label="Ações rápidas">
+                    <a asp-controller="Candidato" asp-action="Historico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                        Histórico
+                    </a>
+                    <a asp-controller="Chat" asp-action="Candidato">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                        Mensagens
+                    </a>
+                    <a asp-controller="Candidato" asp-action="Perfil">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                        Meu Perfil
+                    </a>
+                </nav>
+            </section>
+        </aside>
+    </main>
+</div>
+
+@section Scripts {
+    <script src="~/js/script-candidato-index.js" asp-append-version="true"></script>
+}

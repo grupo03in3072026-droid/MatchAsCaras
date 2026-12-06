@@ -1,0 +1,651 @@
+﻿@import url("theme.css");
+
+/* =====================================================
+   Cadastro (Cadastro.cshtml e CadastroEmpresa.cshtml)
+   Layout dividido: palco + painel.
+===================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --ac-ink: var(--color-white);
+    --ac-bg: var(--color-primary-dark);
+    --ac-danger: #e5484d;
+    --ac-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --ac-text: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+    --ac-danger: #b3261e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--ac-text);
+    background: var(--color-background);
+    color: var(--color-text);
+    overflow-x: hidden;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-primary-hover);
+    outline-offset: 3px;
+}
+
+/* ========== LAYOUT DIVIDIDO ========== */
+.ac {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: 100svh;
+}
+
+/* ========== PALCO (ESQUERDA) ========== */
+.ac-stage {
+    position: relative;
+    background: var(--ac-bg);
+    color: var(--ac-ink);
+    padding: clamp(24px, 3.5vw, 48px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+@media (min-width: 901px) {
+    .ac-stage {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: 100svh;
+    }
+}
+
+/* Cor âmbar para empresa */
+.ac[data-role="company"] .ac-stage {
+    background: #f5a623;
+    color: #1d1500;
+}
+
+.ac-bigmark {
+    position: absolute;
+    right: -22%;
+    bottom: -20%;
+    width: min(110%, 720px);
+    aspect-ratio: 1;
+    color: var(--ac-ink);
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ac-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ac-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ac-logo-mark {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.ac-wordmark {
+    display: block;
+    font-family: var(--ac-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.ac-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.ac-tools {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ac-home {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 0.9rem;
+}
+
+.ac-stage .theme-toggle {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    border: 2px solid currentColor;
+    border-radius: 13px;
+    background: transparent;
+    cursor: pointer;
+}
+
+    .ac-stage .theme-toggle::after {
+        content: '⏾';
+        position: absolute;
+        top: 0;
+        left: 3px;
+        font-size: 14px;
+        line-height: 22px;
+        transition: transform 0.25s ease;
+    }
+
+[data-theme="light"] .ac-stage .theme-toggle::after {
+    content: '☀︎';
+    transform: translateX(22px);
+}
+
+.ac-message {
+    position: relative;
+    z-index: 2;
+}
+
+    .ac-message h1 {
+        margin: 0;
+        font-family: var(--ac-display);
+        font-size: clamp(2.25rem, 1rem + 5vw, 4.5rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+    }
+
+    .ac-message p {
+        max-width: 38ch;
+        margin: 18px 0 0;
+        font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.1rem);
+        font-weight: 500;
+        line-height: 1.45;
+        opacity: 0.85;
+    }
+
+/* ========== ALTERNÂNCIA CANDIDATO/EMPRESA ========== */
+.ac-switch {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border: 3px solid var(--ac-ink);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+    /* Alternância com LINKS (Cadastro) */
+    .ac-switch a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 12px;
+        background: transparent;
+        color: var(--ac-ink);
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+    }
+
+        .ac-switch a svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .ac-switch a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .ac-switch a[aria-current="page"] {
+            background: var(--ac-ink);
+            color: var(--ac-bg);
+        }
+
+/* ========== PAINEL (DIREITA) ========== */
+.ac-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
+}
+
+.ac-panel--form {
+    gap: 24px;
+}
+
+/* ========== CABEÇALHO DO FORMULÁRIO ========== */
+.ac-form-head {
+    margin-bottom: 8px;
+}
+
+    .ac-form-head h2 {
+        margin: 0 0 8px;
+        font-family: var(--ac-display);
+        font-size: clamp(1.5rem, 1rem + 1.5vw, 1.85rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
+
+    .ac-form-head p {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+/* ========== SEÇÕES DO FORMULÁRIO ========== */
+.ac-group {
+    margin: 18px 0 4px;
+    padding-top: 18px;
+    border-top: 3px solid var(--color-text);
+    font-family: var(--ac-display);
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+    .ac-group:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+.ac-region-hint {
+    margin: 4px 0 10px;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* ========== GRID DE CAMPOS ========== */
+.ac-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+}
+
+    .ac-grid .full {
+        grid-column: 1 / -1;
+    }
+
+.ac-grid-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.ac-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .ac-field label {
+        font-size: 0.88rem;
+        font-weight: 800;
+        color: var(--color-text);
+        letter-spacing: 0.01em;
+    }
+
+    .ac-field input,
+    .ac-field select,
+    .ac-field textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--color-text);
+        border-radius: 12px;
+        background: var(--color-surface);
+        color: var(--color-text);
+        font: inherit;
+        font-size: 0.98rem;
+        box-shadow: 3px 3px 0 var(--color-primary);;
+        transition: transform 0.1s, box-shadow 0.1s, border-color 0.2s;
+    }
+
+        .ac-field input::placeholder,
+        .ac-field textarea::placeholder {
+            color: var(--color-text-soft);
+        }
+
+        .ac-field input:focus,
+        .ac-field select:focus,
+        .ac-field textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--color-text);
+        }
+
+        .ac-field input[aria-invalid="true"],
+        .ac-field select[aria-invalid="true"],
+        .ac-field textarea[aria-invalid="true"] {
+            border-color: var(--ac-danger);
+            box-shadow: 3px 3px 0 var(--ac-danger);
+        }
+
+    .ac-field select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c5cfc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        background-size: 18px;
+        padding-right: 44px;
+    }
+
+    .ac-field textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+/* ========== CAMPO DE SENHA ========== */
+.ac-pass {
+    position: relative;
+}
+
+    .ac-pass input {
+        padding-right: 92px;
+    }
+
+    .ac-pass button {
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        transform: translateY(-50%);
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--color-primary);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+    }
+
+        .ac-pass button:hover {
+            color: var(--color-primary-hover);
+        }
+
+/* ========== MENSAGENS ========== */
+.ac-hint {
+    margin: 2px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ac-opt {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.ac-error {
+    margin: 2px 0 0;
+    color: var(--ac-danger);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+    .ac-error::before {
+        content: '!';
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        margin-top: 1px;
+        border-radius: 50%;
+        background: var(--ac-danger);
+        color: var(--color-surface);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+.ac-status {
+    min-height: 1.4em;
+    margin: 4px 0 0;
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ========== BOTÃO ENVIAR ========== */
+.ac-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 24px;
+    border: 3px solid var(--color-text);
+    border-radius: 14px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 5px 5px 0 var(--color-primary);;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    margin-top: 8px;
+}
+
+    .ac-submit svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .ac-submit:hover:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 3px 3px 0 var(--color-primary);;
+    }
+
+    .ac-submit:disabled {
+        opacity: 0.7;
+        cursor: progress;
+    }
+
+/* ========== LINK DE LOGIN ========== */
+.ac-signin {
+    margin: 12px 0 0;
+    padding-top: 18px;
+    border-top: 2px dashed var(--color-border-strong);
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.92rem;
+}
+
+    .ac-signin a {
+        color: var(--color-primary);
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+        .ac-signin a:hover {
+            color: var(--color-primary-hover);
+        }
+
+/* ========== UPLOAD DE LOGO (Cadastro Empresa) ========== */
+.ac-logo-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.ac-logo-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px;
+    border: 2px dashed var(--color-border-strong);
+    border-radius: 16px;
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+    .ac-logo-dropzone:hover {
+        border-color: var(--color-primary);
+        background: var(--color-primary-glass);
+    }
+
+    .ac-logo-dropzone.dragging {
+        border-color: var(--color-primary);
+        background: var(--color-primary-glass);
+        transform: scale(1.02);
+    }
+
+.ac-logo-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-soft);
+}
+
+    .ac-logo-preview svg {
+        width: 48px;
+        height: 48px;
+        color: var(--color-primary);
+    }
+
+    .ac-logo-preview span {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--color-text);
+    }
+
+    .ac-logo-preview small {
+        font-size: 0.78rem;
+        color: var(--color-text-soft);
+    }
+
+    .ac-logo-preview.has-image {
+        width: 160px;
+        height: 160px;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 2px solid var(--color-border-strong);
+    }
+
+        .ac-logo-preview.has-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+.ac-btn-remove-logo {
+    align-self: flex-start;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--ac-danger);
+    border-radius: 8px;
+    color: var(--ac-danger);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+    .ac-btn-remove-logo:hover {
+        background: var(--ac-danger);
+        color: var(--color-white);
+    }
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 900px) {
+    .ac {
+        grid-template-columns: 1fr;
+    }
+
+    .ac-stage {
+        position: relative;
+        height: auto;
+        gap: 24px;
+        padding: 24px 20px 32px;
+    }
+
+    .ac-message h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+
+    .ac-panel {
+        padding: 28px 20px 60px;
+    }
+}
+
+@media (max-width: 700px) {
+    .ac-grid, .ac-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .ac-home {
+        display: none;
+    }
+
+    .ac-switch a {
+        font-size: 0.85rem;
+        padding: 14px 10px;
+    }
+
+        .ac-switch a svg {
+            width: 18px;
+            height: 18px;
+        }
+}

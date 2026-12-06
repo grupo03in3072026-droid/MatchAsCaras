@@ -1,0 +1,567 @@
+﻿/* ===================================================================
+   STYLE-GERENTE-INDEX.CSS - Painel do Gerente (Design Original Otimizado)
+   =================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap");
+
+:root {
+    --pg-accent: #f5a623;
+    --pg-accent-ink: #1a1203;
+    --pg-display: 'Bricolage Grotesque', 'Segoe UI', Tahoma, sans-serif;
+    --color-danger: #ea4335;
+}
+
+[data-theme="light"] {
+    --pg-accent: #d98a0b;
+    --pg-accent-ink: #1a1203;
+    --color-danger: #c5221f;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.pg-main {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 24px;
+    display: grid;
+    gap: 56px;
+}
+
+.pg-section h2 {
+    font-family: var(--pg-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--color-text);
+}
+
+.pg-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.pg-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+    .pg-link:hover {
+        text-decoration: underline;
+    }
+
+/* ===== ABERTURA (HERO) ===== */
+.pg-hero {
+    display: grid;
+    gap: 32px;
+}
+
+.pg-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.pg-date {
+    color: var(--color-text-soft);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.pg-hero h1 {
+    font-family: var(--pg-display);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.02;
+    font-size: clamp(36px, 6vw, 68px);
+    max-width: 15ch;
+    color: var(--color-text);
+}
+
+    .pg-hero h1 em {
+        font-style: normal;
+        color: var(--pg-accent);
+    }
+
+.pg-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .pg-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .pg-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+    }
+
+.pg-btn-main {
+    background: var(--pg-accent);
+    color: var(--pg-accent-ink);
+    box-shadow: 0 8px 22px var(--color-primary-shadow);
+}
+
+.pg-btn-ghost {
+    border-color: var(--color-border-accent);
+    color: var(--color-text);
+    background: transparent;
+}
+
+    .pg-btn-ghost:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+/* ===== FUNIL ===== */
+.pg-funnel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.pg-stage {
+    padding: 28px 28px 30px;
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+}
+
+    .pg-stage + .pg-stage {
+        border-left: 1px solid var(--color-border-strong);
+    }
+
+.pg-stage-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.pg-stage-num {
+    font-family: var(--pg-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--color-text);
+}
+
+.pg-stage-note {
+    font-size: 13px;
+    color: var(--color-text-soft);
+    min-height: 20px;
+}
+
+.pg-bar {
+    margin-top: 16px;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--color-surface-alt);
+    overflow: hidden;
+}
+
+    .pg-bar span {
+        display: block;
+        height: 100%;
+        width: var(--w);
+        border-radius: 6px;
+        background: var(--color-primary);
+        transform-origin: left;
+        animation: grow .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+.pg-stage:last-child .pg-bar span {
+    background: var(--pg-accent);
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+.pg-funnel-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    padding: 14px 28px;
+    border-top: 1px solid var(--color-border-strong);
+    background: var(--color-background-alt);
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+    .pg-funnel-foot strong {
+        color: var(--color-text);
+    }
+
+/* ===== AGENDA + VAGAS (SPLIT) ===== */
+.pg-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) 2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.pg-agenda {
+    list-style: none;
+    border-left: 3px solid var(--pg-accent);
+    display: grid;
+    gap: 4px;
+    padding: 0;
+}
+
+    .pg-agenda li {
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        gap: 12px;
+        padding: 12px 0 12px 18px;
+    }
+
+    .pg-agenda time {
+        font-family: var(--pg-display);
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--color-text);
+    }
+
+    .pg-agenda strong {
+        display: block;
+        font-size: 15px;
+        color: var(--color-text);
+    }
+
+    .pg-agenda span {
+        font-size: 13px;
+        color: var(--color-text-soft);
+    }
+
+    .pg-agenda .is-next time {
+        color: var(--pg-accent);
+    }
+
+/* Cards de Vagas (Gerados pelo JS) */
+.vagas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.vaga-card {
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    display: grid;
+    gap: 16px;
+}
+
+    .vaga-card:hover {
+        border-color: var(--color-primary);
+    }
+
+.vaga-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+    .vaga-header h3 {
+        font-size: 17px;
+        line-height: 1.25;
+        color: var(--color-text);
+        margin: 0;
+    }
+
+.status-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: capitalize;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+}
+
+    .status-badge.ativa {
+        color: #0a8f45;
+    }
+
+    .status-badge.pausada {
+        color: #b9770e;
+    }
+
+    .status-badge.preenchida {
+        color: var(--color-primary);
+    }
+
+    .status-badge.rascunho {
+        color: var(--color-text-soft);
+    }
+
+[data-theme="dark"] .status-badge.ativa {
+    color: var(--color-success-light);
+}
+
+[data-theme="dark"] .status-badge.pausada {
+    color: var(--color-warning-light);
+}
+
+.vaga-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vaga-tag, .candidato-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--color-surface-alt);
+    color: var(--color-text-on-surface);
+}
+
+.vaga-stats {
+    display: flex;
+    gap: 22px;
+}
+
+.vaga-stat strong {
+    display: block;
+    font-family: var(--pg-display);
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+.vaga-stat span {
+    font-size: 12px;
+    color: var(--color-text-soft);
+}
+
+.vaga-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-vaga {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid var(--color-border-accent);
+    background: transparent;
+    color: var(--color-text);
+}
+
+.btn-vaga-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.btn-vaga:hover {
+    filter: brightness(1.1);
+}
+
+/* ===== CANDIDATOS ===== */
+.candidatos-list {
+    border-top: 1px solid var(--color-border-strong);
+}
+
+.candidato-card {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--color-border-strong);
+}
+
+    .candidato-card:hover {
+        background: var(--color-primary-overlay);
+    }
+
+.candidato-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-family: var(--pg-display);
+    font-weight: 800;
+    font-size: 20px;
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.candidato-info h4 {
+    font-size: 17px;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.candidato-info p {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 2px 0 8px;
+}
+
+.candidato-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.candidato-match {
+    text-align: right;
+}
+
+.match-score {
+    font-family: var(--pg-display);
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--pg-accent);
+}
+
+.match-label {
+    font-size: 12px;
+    color: var(--color-text-soft);
+}
+
+/* ===== ATALHOS ===== */
+.pg-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+    .pg-shortcuts a {
+        padding: 26px 28px;
+        text-decoration: none;
+        display: grid;
+        gap: 4px;
+        background: var(--color-surface);
+    }
+
+        .pg-shortcuts a + a {
+            border-left: 1px solid var(--color-border-strong);
+        }
+
+        .pg-shortcuts a:hover {
+            background: var(--color-primary-glass);
+        }
+
+    .pg-shortcuts strong {
+        font-family: var(--pg-display);
+        font-size: 20px;
+        color: var(--color-text);
+    }
+
+    .pg-shortcuts span {
+        font-size: 14px;
+        color: var(--color-text-muted);
+    }
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 900px) {
+    .pg-funnel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pg-stage:nth-child(3) {
+        border-left: 0;
+    }
+
+    .pg-stage:nth-child(n+3) {
+        border-top: 1px solid var(--color-border-strong);
+    }
+
+    .pg-split {
+        grid-template-columns: 1fr;
+    }
+
+    .pg-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+        .pg-shortcuts a + a {
+            border-left: 0;
+            border-top: 1px solid var(--color-border-strong);
+        }
+}
+
+@media (max-width: 700px) {
+    .pg-main {
+        width: calc(100% - 32px);
+        padding-top: 32px;
+        gap: 44px;
+    }
+
+    .pg-stage {
+        padding: 20px;
+    }
+
+    .candidato-card {
+        grid-template-columns: 44px 1fr;
+    }
+
+    .candidato-match {
+        grid-column: 2;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .pg-bar span {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}

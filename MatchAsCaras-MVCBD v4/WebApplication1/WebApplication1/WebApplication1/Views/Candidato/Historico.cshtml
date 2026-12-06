@@ -1,0 +1,149 @@
+﻿@{
+    ViewData["Title"] = "Histórico";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/style-historico.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+}
+
+<div class="ht" data-area="history">
+
+    <!-- ========== HERO CENTRALIZADO ========== -->
+    <section class="ht-hero">
+        <svg class="ht-bigmark" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="170" cy="170" r="120" fill="none" stroke="currentColor" stroke-width="18" />
+            <line x1="255" y1="255" x2="360" y2="360" stroke="currentColor" stroke-width="24" stroke-linecap="round" />
+            <circle cx="170" cy="170" r="60" fill="none" stroke="currentColor" stroke-width="8" opacity="0.5" />
+        </svg>
+        <div class="ht-hero-content">
+            <h1>Sua jornada<br>em números.</h1>
+            <p>Acompanhe candidaturas, entrevistas e ofertas recebidas. Cada passo conta na sua trajetória profissional.</p>
+
+            <div class="ht-stats">
+                <div class="ht-stat"><strong>24</strong><span>Vagas visualizadas</span></div>
+                <div class="ht-stat"><strong>12</strong><span>Candidaturas</span></div>
+                <div class="ht-stat"><strong>5</strong><span>Entrevistas</span></div>
+                <div class="ht-stat"><strong>2</strong><span>Ofertas recebidas</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTEÚDO ========== -->
+    <main class="ht-main">
+        <header class="ht-toolbar">
+            <div class="ht-filters" role="tablist">
+                <button class="ht-tab active" data-filter="all">Todas</button>
+                <button class="ht-tab" data-filter="candidatura">Candidaturas</button>
+                <button class="ht-tab" data-filter="visualizacao">Visualizações</button>
+                <button class="ht-tab" data-filter="entrevista">Entrevistas</button>
+                <button class="ht-tab" data-filter="oferta">Ofertas</button>
+            </div>
+            <div class="ht-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+                </svg>
+                <input type="search" id="history-search" placeholder="Buscar atividade...">
+            </div>
+        </header>
+
+        <section class="ht-timeline">
+            <!-- Item 1 -->
+            <article class="timeline-item" data-type="candidatura">
+                <div class="ht-marker accepted">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5" /></svg>
+                </div>
+                <div class="ht-card">
+                    <div class="ht-card-head">
+                        <div>
+                            <h3>Desenvolvedor Front-End Pleno</h3>
+                            <span class="ht-company">Tech Solutions Ltda</span>
+                        </div>
+                        <span class="ht-status accepted">Aceito para entrevista</span>
+                    </div>
+                    <div class="ht-meta">
+                        <span><strong>Tipo:</strong> Candidatura</span>
+                        <span><strong>Data:</strong> 05 Set 2026, 14:30</span>
+                    </div>
+                    <div class="ht-actions">
+                        <button class="ht-btn-ghost">Ver vaga</button>
+                        <button class="ht-btn-ghost">Detalhes</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article class="timeline-item" data-type="oferta">
+                <div class="ht-marker offer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V22H4V12" /><path d="M2 7H22V12H2z" /><path d="M12 22V7" /><path d="M12 7H7.5A2.5 2.5 0 0 1 7.5 2C9 2 12 4 12 7z" /><path d="M12 7H16.5A2.5 2.5 0 0 0 16.5 2C15 2 12 4 12 7z" /></svg>
+                </div>
+                <div class="ht-card">
+                    <div class="ht-card-head">
+                        <div>
+                            <h3>Tech Lead - React</h3>
+                            <span class="ht-company">StartupXYZ</span>
+                        </div>
+                        <span class="ht-status offer">Oferta recebida</span>
+                    </div>
+                    <div class="ht-meta">
+                        <span><strong>Tipo:</strong> Oferta</span>
+                        <span><strong>Data:</strong> 28 Ago 2026, 11:30</span>
+                    </div>
+                    <div class="ht-actions">
+                        <button class="ht-btn-primary">Ver oferta</button>
+                        <button class="ht-btn-primary">Responder</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Item 3 -->
+            <article class="timeline-item" data-type="candidatura">
+                <div class="ht-marker rejected">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18" /><path d="M6 6l12 12" /></svg>
+                </div>
+                <div class="ht-card">
+                    <div class="ht-card-head">
+                        <div>
+                            <h3>Desenvolvedor Back-End</h3>
+                            <span class="ht-company">Enterprise Solutions</span>
+                        </div>
+                        <span class="ht-status rejected">Não selecionado</span>
+                    </div>
+                    <div class="ht-meta">
+                        <span><strong>Tipo:</strong> Candidatura</span>
+                        <span><strong>Data:</strong> 25 Ago 2026, 14:00</span>
+                    </div>
+                    <div class="ht-actions">
+                        <button class="ht-btn-ghost">Ver feedback</button>
+                        <button class="ht-btn-ghost">Arquivar</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="ht-export">
+            <div class="ht-export-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <div>
+                    <h2>Exportar histórico</h2>
+                    <p>Baixe seu histórico completo em diferentes formatos.</p>
+                </div>
+                <div class="ht-export-actions">
+                    <button class="ht-btn-export">PDF</button>
+                    <button class="ht-btn-export">Excel</button>
+                    <button class="ht-btn-export">CSV</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+@section Scripts {
+    <script src="~/js/script-historico.js" asp-append-version="true"></script>
+}

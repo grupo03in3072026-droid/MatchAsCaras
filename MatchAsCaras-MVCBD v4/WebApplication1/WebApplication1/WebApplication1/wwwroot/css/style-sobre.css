@@ -1,0 +1,77 @@
+﻿/* ===================================================================
+   STYLE-SOBRE.CSS - Página Sobre Nós (Home/Sobre)
+   Design limpo, tipografia legível e 100% compatível com temas
+   =================================================================== */
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.sobre-section {
+    padding: 80px 20px;
+    background: var(--color-background);
+    min-height: 60vh; /* Garante que o footer fique embaixo mesmo com pouco conteúdo */
+}
+
+.sobre-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.sobre-block {
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+    .sobre-block:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Títulos com destaque elegante */
+    .sobre-block h1 {
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--color-text);
+        margin-bottom: 25px;
+        position: relative;
+        display: inline-block;
+    }
+
+        /* Linha decorativa abaixo do título (igual ao hero das outras páginas) */
+        .sobre-block h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+    /* Texto com leitura confortável */
+    .sobre-block p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: var(--color-text-muted);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+        /* Destaque em negrito no texto (opcional, se quiser usar <strong> no HTML) */
+        .sobre-block p strong {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+    .sobre-section {
+        padding: 60px 20px;
+    }
+
+    .sobre-block h1 {
+        font-size: 32px;
+    }
+
+    .sobre-block p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}

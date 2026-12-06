@@ -1,0 +1,129 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = WebApplication1
+build_property.RootNamespace = WebApplication1
+build_property.ProjectDir = C:\Users\alunoct\Downloads\MatchAsCaras-MVCBD v3\WebApplication1\WebApplication1\WebApplication1\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\alunoct\Downloads\MatchAsCaras-MVCBD v3\WebApplication1\WebApplication1\WebApplication1
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Ajuda.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXEFqdWRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Avaliacao.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXEF2YWxpYWNhby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Chat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXENoYXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Historico.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXEhpc3Rvcmljby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Perfil.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXFBlcmZpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Candidato/Vagas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FuZGlkYXRvXFZhZ2FzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/Ajuda.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxBanVkYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/Candidatos.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxDYW5kaWRhdG9zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/Chat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxDaGF0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/CriarVaga.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxDcmlhclZhZ2EuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/PerfilEmpresa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxQZXJmaWxFbXByZXNhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Gerente/Vagas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VyZW50ZVxWYWdhcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Home/Sobre.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTb2JyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Shared/_LayoutGerente.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRHZXJlbnRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Teste/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Usuario/Cadastro.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xDYWRhc3Ryby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Usuario/CadastroEmpresa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xDYWRhc3Ryb0VtcHJlc2EuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Usuario/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb1xMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Vagas/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmFnYXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/alunoct/Downloads/MatchAsCaras-MVCBD v3/WebApplication1/WebApplication1/WebApplication1/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-bddmc6yalx

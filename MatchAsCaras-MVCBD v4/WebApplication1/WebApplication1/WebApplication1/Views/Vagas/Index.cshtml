@@ -1,0 +1,43 @@
+﻿@model IEnumerable<WebApplication1.Models.Vaga>
+
+@{
+    ViewData["Title"] = "Buscar Vagas";
+}
+
+<div class="vb-main">
+    <header class="vb-results-bar">
+        <div class="vb-results-info">
+            <strong id="results-count">@Model.Count() vagas</strong>
+            <span id="results-subtitle">Oportunidades atualizadas hoje</span>
+        </div>
+    </header>
+
+    <!-- Grid de Resultados -->
+    <div class="vb-results" id="results-grid">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var vaga in Model)
+            {
+                <div class="vacancy-card">
+                    <div class="vacancy-card-header">
+                        <h3>@vaga.titulo_da_vaga</h3>
+                        <span class="match-badge">Novo</span>
+                    </div>
+                    <div class="vacancy-company">Tech Solutions</div>
+                    <p class="vacancy-description">@vaga.descricao</p>
+                    <div class="vacancy-footer">
+                        <span class="tag location">📍 @vaga.endereco</span>
+                        <span class="tag">@vaga.tipo_de_trabalho</span>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="vb-empty" style="display: flex;">
+                <h3>Nenhuma vaga encontrada</h3>
+                <p>Tente ajustar seus filtros ou busque por outros termos.</p>
+            </div>
+        }
+    </div>
+</div>
